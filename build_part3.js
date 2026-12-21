@@ -453,7 +453,7 @@ const contactHtml = `${getHead(
     </section>
   </main>
 
-  ${getFooter()}
+  ${getFooter('contact')}
 </body>
 </html>`;
 

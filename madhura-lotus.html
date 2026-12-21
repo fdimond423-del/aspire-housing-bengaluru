@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Madhura Lotus Kaggalipura Kanakapura Road | ASPIRE HOUSING — 6-Acre BMRDA Villa Plots</title>
   <meta name="description" content="Madhura Lotus by The Purple Palms - 6-Acre BMRDA-approved gated villa community in Kaggalipura on Kanakapura Main Road (NH-948), 10 minutes to Silk Institute Metro. 90 exclusive villa plots ready for immediate registration.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <script>
     if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     (function () {
@@ -25,15 +30,35 @@
 </head>
 <body>
   
-  <!-- Floating Architectural Pill Navigation (Desktop & Adaptive Mobile) -->
+  <!-- White Brand Loading Curtain (#siteLoader) + Cliff House Bar Reveal (#cells) -->
+  <div class="site-loader" id="siteLoader" aria-hidden="true">
+    <div class="site-loader-lockup">
+      <svg class="loader-emblem" viewBox="246 104 264 246" aria-hidden="true">
+        <mask id="loaderHaloMask">
+          <rect x="240" y="95" width="280" height="265" fill="#ffffff"/>
+          <polygon points="255.97,297.59 355.36,127.31 399.21,124.41 486.20,276.44 454.75,321.74 378.01,287.39 282.27,329.04" fill="#000000"/>
+        </mask>
+        <circle class="loader-sun" cx="376.56" cy="243.55" r="102.31" fill="#FD4400" mask="url(#loaderHaloMask)"/>
+        <polygon class="loader-chev loader-chev--1" points="250.97,328.29 377.54,109.06 504.12,328.29 377.78,170.22" fill="#000000"/>
+        <polygon class="loader-chev loader-chev--2" points="250.97,329.27 377.54,193.85 504.12,329.27 377.78,231.62" fill="#000000"/>
+        <polygon class="loader-chev loader-chev--3" points="250.97,328.57 377.54,255.25 504.12,328.57 377.78,275.70" fill="#000000"/>
+      </svg>
+      <div class="loader-wordmark">ASPIRE</div>
+      <div class="loader-submark">HOUSING</div>
+      <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+  <canvas class="cells" id="cells" aria-hidden="true"></canvas>
+
+  <!-- Floating Frosted-White Architectural Pill Navigation (Desktop & Adaptive Mobile) -->
   <header class="pill-nav-wrap" id="siteHeader">
     <nav class="pill-nav" aria-label="Main Navigation">
       <a href="index.html" class="pill-brand" title="Aspire Housing Home">
-        <svg class="pill-mark" viewBox="0 0 28 18" fill="none" aria-hidden="true">
-          <path d="M2 15L9.5 3.5L14 10L18.5 3.5L26 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M9.5 15L14 8.5L18.5 15" stroke="#C07A58" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="pill-brand-name">ASPIRE</span>
+        <img class="pill-mark" src="assets/logo-mark.svg" alt="Aspire Housing Logo" width="26" height="24" />
+        <span class="pill-brand-word">
+          <span class="pill-brand-name">ASPIRE</span>
+          <span class="pill-brand-sub">HOUSING</span>
+        </span>
       </a>
 
       <div class="pill-links">
@@ -108,7 +133,13 @@
   <!-- Mobile Architectural Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="mobile-drawer-head">
-      <span class="mobile-drawer-brand">ASPIRE HOUSING &times; PURPLE PALMS</span>
+      <a href="index.html" class="mobile-drawer-brand" style="display:inline-flex; align-items:center; gap:9px;">
+        <img src="assets/logo-mark.svg" alt="Aspire Housing" width="26" height="24" />
+        <span class="pill-brand-word">
+          <span class="pill-brand-name" style="font-size:14px;">ASPIRE</span>
+          <span class="pill-brand-sub">HOUSING</span>
+        </span>
+      </a>
       <button type="button" id="mobileDrawerClose" class="mobile-drawer-close" aria-label="Close Menu">&times;</button>
     </div>
 
@@ -142,7 +173,6 @@
       <button type="button" class="btn-outline" data-open-modal="visit" style="width:100%; justify-content:center; margin-top:0.6rem;">Request a Quote / Site Visit</button>
     </div>
   </div>
-  
   
 
   <main style="padding-top:100px;">
@@ -475,17 +505,28 @@
   </main>
 
   
-  <!-- Crisp White Corporate Footer (Purple Palms Allied Architecture) -->
+    <div class="strip"></div>
+    <section id="band" aria-label="Schedule Site Tour">
+      <div class="img" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="wash" aria-hidden="true"></div>
+      <h2 class="band-head rv">
+        <span class="ln"><span>Let&rsquo;s Build Together</span></span>
+        <span class="ln"><span>Bengaluru Estates</span></span>
+      </h2>
+      <div class="st fadeup">
+        <b>2,400+</b>
+        <span>Acres Developed &amp; Curated</span>
+        <button type="button" class="btn-dark" data-open-modal="visit" style="background:#FFFFFF; color:var(--ink); border-color:#FFFFFF;">Schedule Site Tour &rarr;</button>
+      </div>
+    </section>
+  <!-- Crisp White Corporate Footer (Official Aspire Housing Logo) -->
   <footer class="site-footer">
     <div class="section-container">
       <div class="footer-top">
         <div>
-          <a href="index.html" class="footer-brand-lockup">
-            <img src="assets/logo-icon.svg" alt="Aspire Housing" width="38" height="38" />
-            <div>
-              <div class="footer-brand-title">ASPIRE HOUSING</div>
-              <div class="footer-brand-sub">In Alliance With The Purple Palms</div>
-            </div>
+          <a href="index.html" class="footer-logo-link" title="Aspire Housing Home">
+            <img src="assets/logo-full.svg" alt="Aspire Housing" class="footer-logo-full" width="184" height="132" />
           </a>
           <p class="footer-manifesto">
             Built on Trust. Backed by Transparency. Referring corporate structure and transparent land stewardship of <a href="https://thepurplepalms.com/" target="_blank" rel="noopener">The Purple Palms Estate</a> across Bengaluru’s fastest-growing corridors.

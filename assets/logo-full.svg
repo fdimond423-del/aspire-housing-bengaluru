@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 96 660 475">
+  
+    <mask id="aspireHaloMask">
+      <rect x="240" y="95" width="280" height="265" fill="#ffffff"/>
+      <polygon points="255.97,297.59 355.36,127.31 399.21,124.41 486.20,276.44 454.75,321.74 378.01,287.39 282.27,329.04" fill="#000000"/>
+    </mask>
+    <circle cx="376.56" cy="243.55" r="102.31" fill="#FD4400" mask="url(#aspireHaloMask)"/>
+    <polygon points="250.97,328.29 377.54,109.06 504.12,328.29 377.78,170.22" fill="#000000"/>
+    <polygon points="250.97,329.27 377.54,193.85 504.12,329.27 377.78,231.62" fill="#000000"/>
+    <polygon points="250.97,328.57 377.54,255.25 504.12,328.57 377.78,275.70" fill="#000000"/>
+
+  <text x="378" y="486" text-anchor="middle" font-family="'Inter Tight', 'Segoe UI', system-ui, sans-serif" font-size="168" font-weight="400" textLength="610" lengthAdjust="spacing" fill="#000000">ASPIRE</text>
+  <text x="378" y="544" text-anchor="middle" font-family="'Inter Tight', system-ui, sans-serif" font-size="37" font-weight="500" textLength="355" lengthAdjust="spacing" fill="#FD4400">HOUSING</text>
+</svg>

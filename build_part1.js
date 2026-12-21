@@ -720,7 +720,7 @@ const indexHtml = `${getHead(
     </section>
   </main>
 
-  ${getFooter()}
+  ${getFooter('home')}
 </body>
 </html>`;
 

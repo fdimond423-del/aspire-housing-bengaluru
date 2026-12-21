@@ -36,10 +36,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initModalScheduler();
   initPlanLightbox();
 
-  // Initialize Lenis & Cliff House Single RAF Loop
+  // Initialize Lenis & Cliff House Single RAF Loop across ALL Pages
   initSmoothScroll();
   initCellsLoadReveal();
   initHeroSequence();
+  initInnerHeroParallax();
+  initInteractiveMicroPhysics();
   initGallerySequence();
   initProcessSequence();
   initBandSequence();
@@ -100,23 +102,77 @@ function initSmoothScroll() {
 }
 
 /* ==========================================================================
-   2. CHARACTER BLUR TEXT ENGINE (.ch.in & .fadeup.in)
+   2. UNIVERSAL CHARACTER-BLUR HERO ENGINE (HOME + ALL INNER PAGES)
    ========================================================================== */
+function splitElementChars(el) {
+  if (!el || el.dataset.charSplit) return;
+  // Remove pre-existing .rv/.ln wrappers on hero H1 so every letter blurs in cleanly
+  if (el.classList.contains('rv')) el.classList.remove('rv', 'in');
+  const lns = Array.from(el.querySelectorAll(':scope > .ln'));
+  if (lns.length) {
+    el.innerHTML = lns.map((ln) => {
+      const inner = ln.querySelector(':scope > span');
+      return inner ? inner.innerHTML : ln.innerHTML;
+    }).join('<br>');
+  }
+
+  function splitNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const frag = document.createDocumentFragment();
+      const parts = node.textContent.split(/(\s+)/);
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(' '));
+        } else {
+          const wd = document.createElement('span');
+          wd.className = 'wd';
+          for (const ch of part) {
+            const sp = document.createElement('span');
+            sp.className = 'ch';
+            sp.textContent = ch;
+            wd.appendChild(sp);
+          }
+          frag.appendChild(wd);
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+      Array.from(node.childNodes).forEach(splitNode);
+    }
+  }
+
+  Array.from(el.childNodes).forEach(splitNode);
+  el.dataset.charSplit = 'true';
+}
+
+function getInnerHeroScope() {
+  if (document.getElementById('hero')) return null;
+  const h1 = document.querySelector('main section h1');
+  if (!h1) return null;
+  return h1.closest('section') || h1.parentElement;
+}
+
 function splitHeroChars() {
+  // Home Copy A & Copy B
   document.querySelectorAll('.hero-copy h1.split').forEach((h1) => {
     if (h1.dataset.charSplit) return;
-    h1.querySelectorAll('.l1, .l2').forEach((lineEl) => {
-      const text = lineEl.textContent;
-      lineEl.innerHTML = '';
-      for (const char of text) {
-        const span = document.createElement('span');
-        span.className = 'ch';
-        span.textContent = char;
-        lineEl.appendChild(span);
-      }
-    });
+    h1.querySelectorAll('.l1, .l2').forEach((lineEl) => splitElementChars(lineEl));
     h1.dataset.charSplit = 'true';
   });
+
+  // Inner Pages Hero H1 + subtitles/CTAs
+  const innerScope = getInnerHeroScope();
+  if (innerScope) {
+    const h1 = innerScope.querySelector('h1');
+    if (h1) {
+      splitElementChars(h1);
+      h1.classList.add('split');
+    }
+    innerScope.querySelectorAll('.section-subtitle, .breadcrumbs-nav, .hero-badge-pill, .btn-primary, .btn-secondary').forEach((el) => {
+      if (!el.closest('.monograph-card, .glass-card')) el.classList.add('hero-fadeup');
+    });
+  }
 }
 
 const blockTimers = new WeakMap();
@@ -129,25 +185,33 @@ function charsIn(block, on) {
     blockTimers.set(block, []);
   }
   const list = [];
-  const lines = block.querySelectorAll('.l1, .l2');
-  const fadeups = block.querySelectorAll('.fadeup');
+  const chs = block.querySelectorAll('.ch');
+  const fadeups = block.querySelectorAll('.fadeup, .hero-fadeup');
 
   if (!on) {
-    block.querySelectorAll('.ch').forEach((c) => c.classList.remove('in'));
+    chs.forEach((c) => c.classList.remove('in'));
     fadeups.forEach((f) => f.classList.remove('in'));
     return;
   }
 
-  lines.forEach((line, li) => {
-    const chs = line.querySelectorAll('.ch');
+  const lines = block.querySelectorAll('.l1, .l2');
+  if (lines.length) {
+    lines.forEach((line, li) => {
+      line.querySelectorAll('.ch').forEach((ch, ci) => {
+        const t = setTimeout(() => ch.classList.add('in'), li * 30 + ci * 8);
+        list.push(t);
+      });
+    });
+  } else {
+    const stepMs = chs.length > 35 ? 7 : 10;
     chs.forEach((ch, ci) => {
-      const t = setTimeout(() => ch.classList.add('in'), li * 30 + ci * 8);
+      const t = setTimeout(() => ch.classList.add('in'), Math.min(ci * stepMs, 420));
       list.push(t);
     });
-  });
+  }
 
   fadeups.forEach((f, k) => {
-    const t = setTimeout(() => f.classList.add('in'), 120 + k * 120);
+    const t = setTimeout(() => f.classList.add('in'), 110 + k * 85);
     list.push(t);
   });
 
@@ -155,23 +219,29 @@ function charsIn(block, on) {
 }
 
 /* ==========================================================================
-   3. STAGGERED VERTICAL BARS LOAD REVEAL (#cells Canvas)
+   3. BRANDED LOADING CURTAIN (#siteLoader) + VERTICAL BAR REVEAL (#cells)
    ========================================================================== */
 function initCellsLoadReveal() {
   splitHeroChars();
 
+  const loader = document.getElementById('siteLoader');
   const canvas = document.getElementById('cells');
   const copyA = document.querySelector('.hero-copy--a');
+  const innerHeroScope = getInnerHeroScope();
+  const initialTarget = copyA || innerHeroScope;
+
   if (!canvas) {
+    if (loader) loader.style.display = 'none';
     introDone = true;
-    document.querySelectorAll('.hero-copy--a').forEach((b) => charsIn(b, true));
+    charsIn(initialTarget, true);
     return;
   }
 
   if (isMotionOff()) {
+    if (loader) loader.style.display = 'none';
     canvas.style.display = 'none';
     introDone = true;
-    charsIn(copyA, true);
+    charsIn(initialTarget, true);
     return;
   }
 
@@ -205,14 +275,26 @@ function initCellsLoadReveal() {
     }
   }
 
-  // Paint initial 100% crisp white cover immediately
+  // Paint initial 100% crisp white cover beneath loader immediately
   drawCells(0);
 
-  const plate = document.getElementById('heroPlate');
+  let warmVisit = false;
+  try { warmVisit = sessionStorage.getItem('aspire:loaded') === '1'; } catch (e) {}
+  const loaderHoldMs = warmVisit ? 320 : 620;
+
+  const heroMedia = document.getElementById('heroPlate') || document.querySelector('.project-detail-hero-bg img');
   let started = false;
+
   function startReveal() {
     if (started) return;
     started = true;
+
+    try { sessionStorage.setItem('aspire:loaded', '1'); } catch (e) {}
+
+    if (loader) {
+      loader.classList.add('is-leaving');
+      setTimeout(() => { loader.style.display = 'none'; }, 360);
+    }
 
     setTimeout(() => {
       const startTime = performance.now();
@@ -225,7 +307,7 @@ function initCellsLoadReveal() {
         if (!charsTriggered && ms >= DUR - 250) {
           charsTriggered = true;
           introDone = true;
-          charsIn(copyA, true);
+          charsIn(initialTarget, true);
         }
 
         if (ms < DUR) {
@@ -237,12 +319,17 @@ function initCellsLoadReveal() {
         }
       }
       requestAnimationFrame(tick);
-    }, 140);
+    }, 90);
   }
 
-  if (plate && plate.complete) startReveal();
-  else if (plate) plate.addEventListener('load', startReveal, { once: true });
-  setTimeout(startReveal, 1200);
+  setTimeout(() => {
+    if (!heroMedia || heroMedia.complete) {
+      startReveal();
+    } else {
+      heroMedia.addEventListener('load', startReveal, { once: true });
+      setTimeout(startReveal, 450);
+    }
+  }, loaderHoldMs);
 }
 
 /* ==========================================================================
@@ -398,20 +485,29 @@ function heroFrame(now) {
 }
 
 /* ==========================================================================
-   5. LINE-MASK SCROLL OBSERVER (#proof .rv, #process .rv, #band .rv, .fadeup)
+   5. UNIVERSAL LINE-MASK & STAGGERED REVEAL OBSERVER (ALL 12 PAGES)
    ========================================================================== */
 function initRevealObserver() {
-  document.querySelectorAll('.js-split-lines, .js-scroll-split').forEach((el) => {
-    if (el.classList.contains('rv') || el.dataset.wrappedRv) return;
+  // Wrap every section H2 (including .js-split-lines, .js-scroll-split, .section-title, inner H2s)
+  document.querySelectorAll('main section h2:not(.band-head), .js-split-lines, .js-scroll-split').forEach((el) => {
+    if (el.tagName === 'H1') return;
+    if (el.classList.contains('rv') || el.dataset.wrappedRv || el.querySelector('.ln')) {
+      el.classList.add('rv');
+      return;
+    }
     el.dataset.wrappedRv = 'true';
     el.innerHTML = '<span class="ln"><span>' + el.innerHTML.trim() + '</span></span>';
     el.classList.add('rv');
   });
 
-  document.querySelectorAll('.bento-grid .glass-card, .bento-grid .pillar-card').forEach((card, idx) => {
-    if (!card.classList.contains('fadeup')) {
-      card.classList.add('fadeup');
-      card.style.transitionDelay = ((idx % 3) * 0.08) + 's';
+  // Staggered card & metric fade-ups across Home & all Inner Pages
+  document.querySelectorAll(
+    '.bento-grid .glass-card, .bento-grid .pillar-card, .testimonial-card, .monograph-item, .calculator-box, .project-detail-hero + section .col-3, .project-detail-hero + section .col-4, .stats-ledger-cell, .segment-tabs-bar, main .section-subtitle:not(.hero-fadeup)'
+  ).forEach((el, idx) => {
+    if (el.closest('dialog') || el.classList.contains('hero-fadeup')) return;
+    if (!el.classList.contains('fadeup')) {
+      el.classList.add('fadeup');
+      el.style.transitionDelay = ((idx % 4) * 0.065) + 's';
     }
   });
 
@@ -432,7 +528,7 @@ function initRevealObserver() {
         obs.unobserve(el);
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
   );
 
   targets.forEach((el) => {
@@ -443,7 +539,7 @@ function initRevealObserver() {
   window.addEventListener('scroll', () => {
     targets.forEach((el) => {
       if (el.classList.contains('in')) return;
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('in');
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('in');
     });
   }, { passive: true });
 }
@@ -720,6 +816,55 @@ function bandFrame() {
 }
 
 /* ==========================================================================
+   INNER HERO PARALLAX + INTERACTIVE 3D TILT & MAGNETIC CONTROLS (ALL PAGES)
+   ========================================================================== */
+let innerHeroImg = null;
+let innerHeroSec = null;
+
+function initInnerHeroParallax() {
+  innerHeroSec = document.querySelector('.project-detail-hero');
+  innerHeroImg = document.querySelector('.project-detail-hero-bg img');
+}
+
+function innerHeroFrame() {
+  if (!innerHeroSec || !innerHeroImg || isMotionOff()) return;
+  const r = innerHeroSec.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return;
+  const py = (-r.top * 0.12).toFixed(2);
+  innerHeroImg.style.transform = `translate3d(0, calc(-4% + ${py}px), 0) scale(1.06)`;
+}
+
+function initInteractiveMicroPhysics() {
+  if (isMotionOff() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  // Magnetic tactile hover on primary buttons
+  document.querySelectorAll('.mag-btn, .pill-cta').forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  // Subtle 3D perspective card tilt on fine pointer desktops
+  document.querySelectorAll('.monograph-card, .testimonial-card, .pillar-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(1200px) rotateX(${(-py * 2.4).toFixed(2)}deg) rotateY(${(px * 2.8).toFixed(2)}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ==========================================================================
    SINGLE UNIFIED RAF LOOP (CLIFF HOUSE ARCHITECTURE)
    ========================================================================== */
 function startMainRafLoop() {
@@ -728,6 +873,7 @@ function startMainRafLoop() {
       try { lenis.raf(now); } catch (e) {}
     }
     try { heroFrame(now); } catch (e) {}
+    try { innerHeroFrame(); } catch (e) {}
     try { galleryFrame(); } catch (e) {}
     try { processFrame(); } catch (e) {}
     try { bandFrame(); } catch (e) {}
