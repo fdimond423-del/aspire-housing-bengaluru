@@ -14,7 +14,7 @@ const amrithaHtml = `${getHead(
     <!-- Project Hero Header Banner -->
     <section class="project-detail-hero">
       <div class="project-detail-hero-bg">
-        <img src="assets/images/plot-aerial-master.jpg" alt="Amritha Varshini 23-Acre Plotted & Luxury Villa Development" />
+        <img src="assets/images/plot-aerial-master.webp" alt="Amritha Varshini 23-Acre Plotted & Luxury Villa Development" fetchpriority="high" decoding="async"/>
       </div>
       <div class="project-detail-hero-overlay"></div>
 
@@ -207,11 +207,11 @@ const amrithaHtml = `${getHead(
             </span>
           </div>
           <div style="background:var(--bg-soft); border-radius:14px; overflow:hidden; border:1px solid var(--hairline-light); text-align:center;">
-            <img src="assets/images/amritha-layout-plan-bmrda.jpg" data-zoomable="assets/images/amritha-layout-plan-bmrda.jpg" data-caption="Official BMRDA Sanctioned Layout Plan (APA/LAO No. 142/2012-13) — 336 Plots, 6 Parks, 100ft Road" alt="Amritha Varshini Official BMRDA Sanctioned Layout Drawing" style="width:100%; height:auto; max-height:580px; object-fit:contain; cursor:zoom-in; display:block; margin:0 auto;" />
+            <img src="assets/images/amritha-layout-plan-bmrda.webp" data-zoomable="assets/images/amritha-layout-plan-bmrda.webp" data-caption="Official BMRDA Sanctioned Layout Plan (APA/LAO No. 142/2012-13) — 336 Plots, 6 Parks, 100ft Road" alt="Amritha Varshini Official BMRDA Sanctioned Layout Drawing" style="width:100%; height:auto; max-height:580px; object-fit:contain; cursor:zoom-in; display:block; margin:0 auto;"  loading="lazy" decoding="async"/>
           </div>
           <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; color:var(--text-muted); font-size:0.88rem;">
             <div>Includes BMRDA/LAO-88/2005-06 and APA/LAO-17.63/2008-09 approvals. Complete demarcations for 336 residential plots and 6 parks.</div>
-            <button class="btn-primary mag-btn" data-zoomable="assets/images/amritha-layout-plan-bmrda.jpg" data-caption="Official BMRDA Approved Layout Drawing" style="padding:8px 20px; font-size:0.85rem;">Enlarge Master Plan &rarr;</button>
+            <button class="btn-primary mag-btn" data-zoomable="assets/images/amritha-layout-plan-bmrda.webp" data-caption="Official BMRDA Approved Layout Drawing" style="padding:8px 20px; font-size:0.85rem;">Enlarge Master Plan &rarr;</button>
           </div>
         </div>
 
@@ -227,7 +227,7 @@ const amrithaHtml = `${getHead(
                   Exact plot schedule extracted from the BMRDA sanction order. Click the scanned certificate below to enlarge.
                 </p>
                 <div style="background:var(--bg-soft); border-radius:12px; overflow:hidden; border:1px solid var(--hairline-light); margin-bottom:1.2rem; text-align:center;">
-                  <img src="assets/images/amritha-plot-table.jpg" data-zoomable="assets/images/amritha-plot-table.jpg" data-caption="Amritha Varshini Official Sanctioned Plot Details Table" alt="Official Plot Details Table" style="width:100%; max-height:260px; object-fit:contain; cursor:zoom-in;" />
+                  <img src="assets/images/amritha-plot-table.webp" data-zoomable="assets/images/amritha-plot-table.webp" data-caption="Amritha Varshini Official Sanctioned Plot Details Table" alt="Official Plot Details Table" style="width:100%; max-height:260px; object-fit:contain; cursor:zoom-in;"  loading="lazy" decoding="async"/>
                 </div>
                 <!-- Structured High-Contrast Table -->
                 <div style="overflow-x:auto;">
@@ -291,7 +291,7 @@ const amrithaHtml = `${getHead(
                   Layout master plan showing the proposed 30M (100 ft) wide arterial roadway linking directly to Surya Nagar Phase III and Bangalore-Hosur Express Highway.
                 </p>
                 <div style="background:var(--bg-soft); border-radius:12px; overflow:hidden; border:1px solid var(--hairline-light); text-align:center;">
-                  <img src="assets/images/amritha-layout-clean.jpg" data-zoomable="assets/images/amritha-layout-clean.jpg" data-caption="Amritha Varshini Key Layout Plan showing 30M Wide Road, KHB Layout, and Bangalore-Hosur Highway" alt="Amritha Varshini Key Master Plan" style="width:100%; height:auto; min-height:560px; max-height:85vh; width:100%; object-fit:contain; cursor:zoom-in;" />
+                  <img src="assets/images/amritha-layout-clean.webp" data-zoomable="assets/images/amritha-layout-clean.webp" data-caption="Amritha Varshini Key Layout Plan showing 30M Wide Road, KHB Layout, and Bangalore-Hosur Highway" alt="Amritha Varshini Key Master Plan" style="width:100%; height:auto; min-height:560px; max-height:85vh; width:100%; object-fit:contain; cursor:zoom-in;"  loading="lazy" decoding="async"/>
                 </div>
                 <div style="margin-top:1rem; color:var(--text-muted); font-size:0.85rem; line-height:1.6;">
                   • <strong>18.29M (60 Ft)</strong> and <strong>12.19M (40 Ft)</strong> internal feeder corridors.<br>
@@ -300,7 +300,7 @@ const amrithaHtml = `${getHead(
                 </div>
               </div>
               <div style="margin-top:1.2rem;">
-                <button class="btn-secondary mag-btn" data-zoomable="assets/images/amritha-layout-clean.jpg" data-caption="Key Layout Plan & Road Connectivity" style="width:100%; padding:10px; font-size:0.88rem;">Zoom Key Layout Plan &rarr;</button>
+                <button class="btn-secondary mag-btn" data-zoomable="assets/images/amritha-layout-clean.webp" data-caption="Key Layout Plan & Road Connectivity" style="width:100%; padding:10px; font-size:0.88rem;">Zoom Key Layout Plan &rarr;</button>
               </div>
             </div>
           </div>
@@ -316,7 +316,7 @@ const amrithaHtml = `${getHead(
                 1.6 km from Bangalore-Hosur Express Highway at Guddahatti Gate. Centered between KHB Suryacity-3, Chandapura, and Attibele.
               </p>
               <div style="background:var(--bg-soft); border-radius:12px; overflow:hidden; border:1px solid var(--hairline-light); text-align:center;">
-                <img src="assets/images/amritha-location-map.jpg" data-zoomable="assets/images/amritha-location-map.jpg" data-caption="Amritha Varshini Official Location Connectivity Map" alt="Amritha Varshini Location Map" style="width:100%; height:auto; min-height:480px; max-height:85vh; width:100%; object-fit:contain; cursor:zoom-in;" />
+                <img src="assets/images/amritha-location-map.webp" data-zoomable="assets/images/amritha-location-map.webp" data-caption="Amritha Varshini Official Location Connectivity Map" alt="Amritha Varshini Location Map" style="width:100%; height:auto; min-height:480px; max-height:85vh; width:100%; object-fit:contain; cursor:zoom-in;"  loading="lazy" decoding="async"/>
               </div>
             </div>
           </div>
@@ -329,7 +329,7 @@ const amrithaHtml = `${getHead(
                 Demarcated villa plots, 2/3/4 BHK independent luxury villas (1500–2600 sq.ft), luxury apartments, and commercial high-street sites.
               </p>
               <div style="background:var(--bg-soft); border-radius:12px; overflow:hidden; border:1px solid var(--hairline-light); text-align:center;">
-                <img src="assets/images/amritha-living-choices.jpg" data-zoomable="assets/images/amritha-living-choices.jpg" data-caption="Amritha Varshini Official Brochure — Living Choices & Commercial Plots" alt="Amritha Varshini Living Choices" style="width:100%; height:auto; min-height:480px; max-height:85vh; width:100%; object-fit:contain; cursor:zoom-in;" />
+                <img src="assets/images/amritha-living-choices.webp" data-zoomable="assets/images/amritha-living-choices.webp" data-caption="Amritha Varshini Official Brochure — Living Choices & Commercial Plots" alt="Amritha Varshini Living Choices" style="width:100%; height:auto; min-height:480px; max-height:85vh; width:100%; object-fit:contain; cursor:zoom-in;"  loading="lazy" decoding="async"/>
               </div>
             </div>
           </div>
@@ -348,7 +348,7 @@ const amrithaHtml = `${getHead(
           <div class="bento-grid">
             <div class="col-6">
               <div class="glass-card" style="padding:0; overflow:hidden;">
-                <img src="assets/images/hero-plotting-main.jpg" data-zoomable="assets/images/hero-plotting-main.jpg" data-caption="40 Ft Wide Asphalt Boulevard with Manicured Lawns, Boundary Stones & Flowering Trees" alt="Plotted Community Avenue" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;" />
+                <img src="assets/images/hero-plotting-main.webp" data-zoomable="assets/images/hero-plotting-main.webp" data-caption="40 Ft Wide Asphalt Boulevard with Manicured Lawns, Boundary Stones & Flowering Trees" alt="Plotted Community Avenue" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;"  loading="lazy" decoding="async"/>
                 <div style="padding:1.2rem;">
                   <h4 style="color:var(--ink-primary); font-size:1.1rem; font-weight:700;">40 Ft Wide Main Boulevard</h4>
                   <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Asphalt paved roadways with white curbs, manicured lawns, and LED street lighting.</p>
@@ -358,7 +358,7 @@ const amrithaHtml = `${getHead(
 
             <div class="col-6">
               <div class="glass-card" style="padding:0; overflow:hidden;">
-                <img src="assets/images/plot-aerial-master.jpg" data-zoomable="assets/images/plot-aerial-master.jpg" data-caption="Aerial Drone Perspective of 23-Acre Master-Planned Plotted Township" alt="Plotted Layout Aerial" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;" />
+                <img src="assets/images/plot-aerial-master.webp" data-zoomable="assets/images/plot-aerial-master.webp" data-caption="Aerial Drone Perspective of 23-Acre Master-Planned Plotted Township" alt="Plotted Layout Aerial" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;"  loading="lazy" decoding="async"/>
                 <div style="padding:1.2rem;">
                   <h4 style="color:var(--ink-primary); font-size:1.1rem; font-weight:700;">23-Acre Gated Master Township</h4>
                   <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Aerial view of demarcated villa plots, central park, clubhouse, and internal boulevards.</p>
@@ -368,7 +368,7 @@ const amrithaHtml = `${getHead(
 
             <div class="col-6">
               <div class="glass-card" style="padding:0; overflow:hidden;">
-                <img src="assets/images/plot-demarcation-ready.jpg" data-zoomable="assets/images/plot-demarcation-ready.jpg" data-caption="Ready-to-Construct Corner Villa Plot with Numbered Stone Marker" alt="Villa Plot Demarcation" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;" />
+                <img src="assets/images/plot-demarcation-ready.webp" data-zoomable="assets/images/plot-demarcation-ready.webp" data-caption="Ready-to-Construct Corner Villa Plot with Numbered Stone Marker" alt="Villa Plot Demarcation" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;"  loading="lazy" decoding="async"/>
                 <div style="padding:1.2rem;">
                   <h4 style="color:var(--ink-primary); font-size:1.1rem; font-weight:700;">Numbered Plot Boundary Demarcation</h4>
                   <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Corner boundary stone markers, paved walkways, and underground electrical feeder boxes.</p>
@@ -378,7 +378,7 @@ const amrithaHtml = `${getHead(
 
             <div class="col-6">
               <div class="glass-card" style="padding:0; overflow:hidden;">
-                <img src="assets/images/amritha-hero-render.jpg" data-zoomable="assets/images/amritha-hero-render.jpg" data-caption="Amritha Varshini 3D Villa Avenue Perspective Render" alt="Amritha Varshini 3D Avenue" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;" />
+                <img src="assets/images/amritha-hero-render.webp" data-zoomable="assets/images/amritha-hero-render.webp" data-caption="Amritha Varshini 3D Villa Avenue Perspective Render" alt="Amritha Varshini 3D Avenue" style="width:100%; height:320px; object-fit:cover; cursor:zoom-in;"  loading="lazy" decoding="async"/>
                 <div style="padding:1.2rem;">
                   <h4 style="color:var(--ink-primary); font-size:1.1rem; font-weight:700;">Amritha Varshini Villa Boulevard</h4>
                   <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Architectural 3D perspective from the official brochure showing luxury villa construction.</p>
@@ -534,7 +534,7 @@ const khbHtml = `${getHead(
     <!-- Project Hero Header Banner -->
     <section class="project-detail-hero">
       <div class="project-detail-hero-bg">
-        <img src="assets/images/user-plot-master-plan-72.jpg" alt="KHB Surya City Phase 4 Mega Township Plotted Layout" />
+        <img src="assets/images/user-plot-master-plan-72.webp" alt="KHB Surya City Phase 4 Mega Township Plotted Layout" fetchpriority="high" decoding="async"/>
       </div>
       <div class="project-detail-hero-overlay"></div>
 
@@ -728,7 +728,7 @@ const khbHtml = `${getHead(
         <div class="bento-grid">
           <div class="col-6">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/user-plot-ground-real.jpg" alt="KHB Surya City Plotted Layout Internal Roads & Avenues" style="width:100%; height:380px; object-fit:cover;" />
+              <img src="assets/images/user-plot-ground-real.webp" alt="KHB Surya City Plotted Layout Internal Roads & Avenues" style="width:100%; height:380px; object-fit:cover;"  loading="lazy" decoding="async"/>
               <div style="padding:1.25rem;">
                 <div style="font-weight:700; color:var(--ink-primary);">Wide Asphalt Avenues & Tree-Lined Medians</div>
                 <div style="font-size:0.85rem; color:var(--orange-bright); margin-top:4px;">Asphalt road, curb stones, and avenue plantation on-site</div>
@@ -737,7 +737,7 @@ const khbHtml = `${getHead(
           </div>
           <div class="col-6">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/user-plot-park-layout.jpg" alt="Approved Engineering Master Plan" style="width:100%; height:380px; object-fit:cover;" />
+              <img src="assets/images/user-plot-park-layout.jpg" alt="Approved Engineering Master Plan" style="width:100%; height:380px; object-fit:cover;"  loading="lazy" decoding="async"/>
               <div style="padding:1.25rem;">
                 <div style="font-weight:700; color:var(--ink-primary);">STRRPA & KHB Approved Master Layout Plan</div>
                 <div style="font-size:0.85rem; color:var(--orange-bright); margin-top:4px;">Plot demarcations, commercial zones, and civic amenities</div>
@@ -804,7 +804,7 @@ const nandiHtml = `${getHead(
     <!-- Project Hero Header Banner -->
     <section class="project-detail-hero">
       <div class="project-detail-hero-bg">
-        <img src="assets/images/user-plot-gated-aerial.png" alt="Nandi Urban City Devanahalli Villa Plots Landscape" />
+        <img src="assets/images/user-plot-gated-aerial.webp" alt="Nandi Urban City Devanahalli Villa Plots Landscape" fetchpriority="high" decoding="async"/>
       </div>
       <div class="project-detail-hero-overlay"></div>
 
@@ -947,7 +947,7 @@ const nandiHtml = `${getHead(
         <div class="bento-grid" style="align-items:center;">
           <div class="col-6">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/user-plot-overview.png" alt="Nandi Urban City On-Ground Demarcated Plots and Roads" style="width:100%; height:400px; object-fit:cover;" />
+              <img src="assets/images/user-plot-overview.webp" alt="Nandi Urban City On-Ground Demarcated Plots and Roads" style="width:100%; height:400px; object-fit:cover;"  loading="lazy" decoding="async"/>
             </div>
           </div>
           <div class="col-6">
@@ -1038,7 +1038,7 @@ const apHtml = `${getHead(
     <!-- Project Hero Header Banner -->
     <section class="project-detail-hero">
       <div class="project-detail-hero-bg">
-        <img src="assets/images/user-plot-master-plan-72.jpg" alt="AP Township Gated Plotted Community" />
+        <img src="assets/images/user-plot-master-plan-72.webp" alt="AP Township Gated Plotted Community" fetchpriority="high" decoding="async"/>
       </div>
       <div class="project-detail-hero-overlay"></div>
 
@@ -1181,7 +1181,7 @@ const apHtml = `${getHead(
         <div class="bento-grid" style="align-items:center;">
           <div class="col-6">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/user-plot-ground-real.jpg" alt="AP Township On-Ground Demarcated Plots and Roads" style="width:100%; height:400px; object-fit:cover;" />
+              <img src="assets/images/user-plot-ground-real.webp" alt="AP Township On-Ground Demarcated Plots and Roads" style="width:100%; height:400px; object-fit:cover;"  loading="lazy" decoding="async"/>
             </div>
           </div>
           <div class="col-6">
@@ -1261,7 +1261,7 @@ const habulusHtml = `${getHead(
     <!-- Project Hero Header Banner -->
     <section class="project-detail-hero">
       <div class="project-detail-hero-bg">
-        <img src="assets/images/user-plot-park-layout.jpg" alt="Habulus Tranquil 5-Acre Residential Campus" />
+        <img src="assets/images/user-plot-park-layout.jpg" alt="Habulus Tranquil 5-Acre Residential Campus" fetchpriority="high" decoding="async"/>
       </div>
       <div class="project-detail-hero-overlay"></div>
 
@@ -1461,7 +1461,7 @@ const madhuraHtml = `${getHead(
     <!-- Project Hero Banner -->
     <section class="section" style="padding-bottom:3rem; border-bottom:1px solid var(--border-subtle); position:relative; overflow:hidden;">
       <div style="position:absolute; inset:0; opacity:0.18; pointer-events:none;">
-        <img src="assets/images/user-plot-pin-land.jpg" alt="Madhura Lotus Background" style="width:100%; height:100%; object-fit:cover;" />
+        <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Background" style="width:100%; height:100%; object-fit:cover;"  loading="lazy" decoding="async"/>
       </div>
       <div class="section-container" style="position:relative; z-index:2;">
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
@@ -1556,7 +1556,7 @@ const madhuraHtml = `${getHead(
 
           <div class="col-5">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/user-plot-pin-land.jpg" alt="Madhura Lotus Ground Overview" style="width:100%; height:400px; object-fit:cover;" class="zoomable-plan-img" data-caption="Madhura Lotus 6-Acre Layout Overview" />
+              <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Ground Overview" style="width:100%; height:400px; object-fit:cover;" class="zoomable-plan-img" data-caption="Madhura Lotus 6-Acre Layout Overview"  loading="lazy" decoding="async"/>
               <div style="padding:1.25rem; background:var(--bg-ivory); border-top:1px solid var(--hairline-light);">
                 <div style="font-size:1.1rem; font-weight:700; color:var(--ink-primary);">Madhura Lotus Ground Demarcation</div>
                 <p style="font-size:0.85rem; color:var(--orange-bright); margin-top:2px;">Completed layout with paved avenues, individual water connections & boundary curbstones</p>

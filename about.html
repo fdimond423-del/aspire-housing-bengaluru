@@ -27,6 +27,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   
@@ -206,7 +210,7 @@
           </div>
           <div class="col-5">
             <div class="glass-card" style="padding:0;">
-              <img src="assets/images/about-advisory.jpg" alt="Aspire Housing Master Planning" style="width:100%; height:400px; object-fit:cover;" />
+              <img src="assets/images/about-advisory.webp" alt="Aspire Housing Master Planning" style="width:100%; height:400px; object-fit:cover;"  loading="lazy" decoding="async"/>
               <div style="padding:1.25rem; border-top:1px solid var(--hairline);">
                 <div style="font-weight:600; font-size:1.1rem;">Structured Real Estate Practice</div>
                 <div style="font-size:13px; color:var(--acc-deep); margin-top:4px;">Direct BMRDA &bull; STRRPA &bull; BIAAPA &bull; RERA Compliance</div>
@@ -431,11 +435,7 @@
     </div>
   </dialog>
 
-  <!-- Libraries: Lenis Smooth Scroll 1.1.13 + GSAP 3.12.5 Flip & ScrollTrigger -->
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Scripts deferred in <head> for zero render-blocking -->
   
 </body>
 </html>

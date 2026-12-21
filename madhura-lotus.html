@@ -27,6 +27,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   
@@ -179,7 +183,7 @@
     <!-- Project Hero Banner -->
     <section class="section" style="padding-bottom:3rem; border-bottom:1px solid var(--border-subtle); position:relative; overflow:hidden;">
       <div style="position:absolute; inset:0; opacity:0.18; pointer-events:none;">
-        <img src="assets/images/user-plot-pin-land.jpg" alt="Madhura Lotus Background" style="width:100%; height:100%; object-fit:cover;" />
+        <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Background" style="width:100%; height:100%; object-fit:cover;"  loading="lazy" decoding="async"/>
       </div>
       <div class="section-container" style="position:relative; z-index:2;">
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
@@ -274,7 +278,7 @@
 
           <div class="col-5">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/user-plot-pin-land.jpg" alt="Madhura Lotus Ground Overview" style="width:100%; height:400px; object-fit:cover;" class="zoomable-plan-img" data-caption="Madhura Lotus 6-Acre Layout Overview" />
+              <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Ground Overview" style="width:100%; height:400px; object-fit:cover;" class="zoomable-plan-img" data-caption="Madhura Lotus 6-Acre Layout Overview"  loading="lazy" decoding="async"/>
               <div style="padding:1.25rem; background:var(--bg-ivory); border-top:1px solid var(--hairline-light);">
                 <div style="font-size:1.1rem; font-weight:700; color:var(--ink-primary);">Madhura Lotus Ground Demarcation</div>
                 <p style="font-size:0.85rem; color:var(--orange-bright); margin-top:2px;">Completed layout with paved avenues, individual water connections & boundary curbstones</p>
@@ -673,11 +677,7 @@
     </div>
   </dialog>
 
-  <!-- Libraries: Lenis Smooth Scroll 1.1.13 + GSAP 3.12.5 Flip & ScrollTrigger -->
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Scripts deferred in <head> for zero render-blocking -->
   
 </body>
 </html>

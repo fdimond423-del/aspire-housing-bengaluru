@@ -27,6 +27,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   
@@ -179,7 +183,7 @@
     <!-- Project Hero Header Banner -->
     <section class="project-detail-hero">
       <div class="project-detail-hero-bg">
-        <img src="assets/images/user-plot-gated-aerial.png" alt="Nandi Urban City Devanahalli Villa Plots Landscape" />
+        <img src="assets/images/user-plot-gated-aerial.webp" alt="Nandi Urban City Devanahalli Villa Plots Landscape" fetchpriority="high" decoding="async"/>
       </div>
       <div class="project-detail-hero-overlay"></div>
 
@@ -322,7 +326,7 @@
         <div class="bento-grid" style="align-items:center;">
           <div class="col-6">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/user-plot-overview.png" alt="Nandi Urban City On-Ground Demarcated Plots and Roads" style="width:100%; height:400px; object-fit:cover;" />
+              <img src="assets/images/user-plot-overview.webp" alt="Nandi Urban City On-Ground Demarcated Plots and Roads" style="width:100%; height:400px; object-fit:cover;"  loading="lazy" decoding="async"/>
             </div>
           </div>
           <div class="col-6">
@@ -566,11 +570,7 @@
     </div>
   </dialog>
 
-  <!-- Libraries: Lenis Smooth Scroll 1.1.13 + GSAP 3.12.5 Flip & ScrollTrigger -->
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Scripts deferred in <head> for zero render-blocking -->
   
 </body>
 </html>

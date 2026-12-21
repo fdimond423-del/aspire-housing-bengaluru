@@ -53,7 +53,7 @@ const servicesHtml = `${getHead(
           </div>
           <div class="col-6">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/services-corporate.jpg" alt="Aspire Housing Executive Advisory Suite" style="width:100%; height:450px; object-fit:cover;" />
+              <img src="assets/images/services-corporate.webp" alt="Aspire Housing Executive Advisory Suite" style="width:100%; height:450px; object-fit:cover;"  loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>
@@ -66,7 +66,7 @@ const servicesHtml = `${getHead(
         <div class="bento-grid" style="align-items:center;">
           <div class="col-6">
             <div class="glass-card" style="padding:0; overflow:hidden;">
-              <img src="assets/images/plotting-infrastructure.jpg" alt="Project Feasibility & Land Valuation Analysis" style="width:100%; height:450px; object-fit:cover;" />
+              <img src="assets/images/plotting-infrastructure.webp" alt="Project Feasibility & Land Valuation Analysis" style="width:100%; height:450px; object-fit:cover;"  loading="lazy" decoding="async"/>
             </div>
           </div>
           <div class="col-6">
@@ -425,7 +425,7 @@ const contactHtml = `${getHead(
             </a>
           </div>
           <div style="height:350px; background:var(--bg-basalt); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
-            <img src="assets/images/hero-plotting-main.jpg" alt="Aspire Housing Office Location Bengaluru" style="width:100%; height:100%; object-fit:cover; opacity:0.35;" />
+            <img src="assets/images/hero-plotting-main.webp" alt="Aspire Housing Office Location Bengaluru" style="width:100%; height:100%; object-fit:cover; opacity:0.35;"  loading="lazy" decoding="async"/>
             <div style="position:absolute; background:rgba(12,10,9,0.92); color:#FFFFFF; backdrop-filter:blur(12px); padding:1.8rem 2.4rem; border-radius:18px; border:1px solid var(--orange-border); text-align:center;">
               <div style="color:#FD4400; margin-bottom:0.6rem; display:flex; justify-content:center;">${icons.building}</div>
               <div style="font-size:1.2rem; font-weight:800; color:#FFFFFF;">ASPIRE HOUSING</div>

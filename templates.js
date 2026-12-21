@@ -6,7 +6,10 @@ const icons = require('./icons');
  * Shared <head> with Inter Tight variable typeface (100..900),
  * synchronous manual scroll restoration, and clean white theme gating.
  */
-function getHead(title, description) {
+function getHead(title, description, preloadImg = '') {
+  const preloadTag = preloadImg
+    ? `\n  <link rel="preload" as="image" href="${preloadImg}" fetchpriority="high">`
+    : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +17,7 @@ function getHead(title, description) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${title}</title>
   <meta name="description" content="${description}">
-  <meta name="theme-color" content="#FFF4EE">
+  <meta name="theme-color" content="#FFF4EE">${preloadTag}
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
@@ -36,6 +39,10 @@ function getHead(title, description) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>`;
 }
 
@@ -365,11 +372,7 @@ function getFooter(pageType = 'inner') {
     </div>
   </dialog>
 
-  <!-- Libraries: Lenis Smooth Scroll 1.1.13 + GSAP 3.12.5 Flip & ScrollTrigger -->
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Scripts deferred in <head> for zero render-blocking -->
   `;
 }
 

@@ -3,9 +3,13 @@ const path = require('path');
 const { getHead, getHeader, getFooter, icons } = require('./templates');
 
 function makeMonographSlider(images) {
+  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const slidesHtml = images.map((img, i) => {
     const isPlan = /layout|plan|blueprint|drawing|map/i.test(img.src) || /plan|layout|map/i.test(img.alt);
-    return `<img src="${img.src}" alt="${img.alt}" class="project-slide ${isPlan ? 'plan-fit' : ''} ${i === 0 ? 'active' : ''}" loading="eager" />`;
+    if (i === 0) {
+      return `<img src="${img.src}" alt="${img.alt}" class="project-slide ${isPlan ? 'plan-fit' : ''} active" loading="lazy" decoding="async" />`;
+    }
+    return `<img src="${BLANK}" data-src="${img.src}" alt="${img.alt}" class="project-slide ${isPlan ? 'plan-fit' : ''}" decoding="async" />`;
   }).join('\n                ');
 
   const dotsHtml = images.map((_, i) =>
@@ -38,10 +42,10 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">BMRDA APA/LAO NO. 142/2012-13 &bull; ₹6,499 / SQ.FT*</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/amritha-layout-clean.jpg', alt: 'Amritha Varshini Official BMRDA Master Layout (336 Sites)' },
-                { src: 'assets/images/amritha-hero-render.jpg', alt: 'Amritha Varshini Grand Gated Entrance' },
-                { src: 'assets/images/amritha-villa-avenue-render.jpg', alt: 'Amritha Varshini 100ft Main Avenue & Villa Plots' },
-                { src: 'assets/images/amritha-living-choices.jpg', alt: 'Amritha Varshini Independent Villa Choices' }
+                { src: 'assets/images/amritha-layout-clean.webp', alt: 'Amritha Varshini Official BMRDA Master Layout (336 Sites)' },
+                { src: 'assets/images/amritha-hero-render.webp', alt: 'Amritha Varshini Grand Gated Entrance' },
+                { src: 'assets/images/amritha-villa-avenue-render.webp', alt: 'Amritha Varshini 100ft Main Avenue & Villa Plots' },
+                { src: 'assets/images/amritha-living-choices.webp', alt: 'Amritha Varshini Independent Villa Choices' }
               ])}
               <div class="monograph-body">
                 <div class="project-location">${icons.mapPin}<span>Guddahatti &ndash; Attibele, Adjacent to KHB Suryacity Phase-3, Bengaluru</span></div>
@@ -76,10 +80,10 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">BMRDA &amp; RERA &bull; 30 ACRES</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/purple/AP-Township.jpg', alt: 'AP Township Gated Entrance & Greenery' },
-                { src: 'assets/images/purple/AP-Township-collage.png', alt: 'AP Township Amenities Collage' },
-                { src: 'assets/images/purple/IMG_20251123_105340-scaled.jpg', alt: 'AP Township Completed Roads' },
-                { src: 'assets/images/purple/master-plan-and-key-amenities-scaled.jpg', alt: 'AP Township Master Plan' }
+                { src: 'assets/images/purple/AP-Township.webp', alt: 'AP Township Gated Entrance & Greenery' },
+                { src: 'assets/images/purple/AP-Township-collage.webp', alt: 'AP Township Amenities Collage' },
+                { src: 'assets/images/purple/IMG_20251123_105340-scaled.webp', alt: 'AP Township Completed Roads' },
+                { src: 'assets/images/purple/master-plan-and-key-amenities-scaled.webp', alt: 'AP Township Master Plan' }
               ])}
               <div class="monograph-body">
                 <div class="project-location">${icons.mapPin}<span>Near Electronic City, South Bengaluru</span></div>
@@ -108,10 +112,10 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">BMRDA SANCTIONED &bull; FROM ₹62.39L*</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/user-plot-pin-land.jpg', alt: 'Madhura Lotus Kaggalipura Land Aerial' },
+                { src: 'assets/images/user-plot-pin-land.webp', alt: 'Madhura Lotus Kaggalipura Land Aerial' },
                 { src: 'assets/images/user-plot-park-layout.jpg', alt: 'Madhura Lotus Park Layout' },
-                { src: 'assets/images/user-plot-ground-real.jpg', alt: 'Madhura Lotus Demarcated Plots' },
-                { src: 'assets/images/plot-layout-avenue.jpg', alt: 'Madhura Lotus Avenue Road' }
+                { src: 'assets/images/user-plot-ground-real.webp', alt: 'Madhura Lotus Demarcated Plots' },
+                { src: 'assets/images/plot-layout-avenue.webp', alt: 'Madhura Lotus Avenue Road' }
               ])}
               <div class="monograph-body">
                 <div class="project-location">${icons.mapPin}<span>Kaggalipura, Off Kanakapura Road (NH-948), Bengaluru</span></div>
@@ -140,10 +144,10 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">KHB &amp; STRRPA &bull; FROM ₹46.80L*</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/purple/suryacity-1.jpg', alt: 'KHB Surya City Phase 4 Gateway' },
-                { src: 'assets/images/purple/khb-1-1.jpg', alt: 'KHB Surya City Phase 4 Avenues' },
+                { src: 'assets/images/purple/suryacity-1.webp', alt: 'KHB Surya City Phase 4 Gateway' },
+                { src: 'assets/images/purple/khb-1-1.webp', alt: 'KHB Surya City Phase 4 Avenues' },
                 { src: 'assets/images/purple/Gallery-1.jpg', alt: 'KHB Surya City Township' },
-                { src: 'assets/images/user-plot-ground-real.jpg', alt: 'KHB Surya City Villa Plots' }
+                { src: 'assets/images/user-plot-ground-real.webp', alt: 'KHB Surya City Villa Plots' }
               ])}
               <div class="monograph-body">
                 <div class="project-location">${icons.mapPin}<span>Jigani, Bannerghatta Road Corridor, Bengaluru</span></div>
@@ -172,10 +176,10 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">BIAAPA APPROVED &bull; 12 ACRES</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/purple/nandi-urban-banner.jpg', alt: 'Nandi Urban City Entrance' },
-                { src: 'assets/images/purple/urban-nandi-collage.jpg', alt: 'Nandi Urban City Parks' },
-                { src: 'assets/images/purple/gallery-1.jpeg', alt: 'Nandi Urban City Streets' },
-                { src: 'assets/images/purple/master-plan.jpg', alt: 'Nandi Urban City Master Plan' }
+                { src: 'assets/images/purple/nandi-urban-banner.webp', alt: 'Nandi Urban City Entrance' },
+                { src: 'assets/images/purple/urban-nandi-collage.webp', alt: 'Nandi Urban City Parks' },
+                { src: 'assets/images/purple/gallery-1.webp', alt: 'Nandi Urban City Streets' },
+                { src: 'assets/images/purple/master-plan.webp', alt: 'Nandi Urban City Master Plan' }
               ])}
               <div class="monograph-body">
                 <div class="project-location">${icons.mapPin}<span>Devanahalli, North Bengaluru (10 Mins to Airport)</span></div>
@@ -204,8 +208,8 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">BDA &amp; RERA &bull; FROM ₹90L*</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/purple/habulus-carasoul-1.jpg', alt: 'Habulus Tranquil Elevations' },
-                { src: 'assets/images/purple/habulus-tranquil.jpg', alt: 'Habulus Tranquil Campus' },
+                { src: 'assets/images/purple/habulus-carasoul-1.webp', alt: 'Habulus Tranquil Elevations' },
+                { src: 'assets/images/purple/habulus-tranquil.webp', alt: 'Habulus Tranquil Campus' },
                 { src: 'assets/images/purple/gallery-1.jpg', alt: 'Habulus Tranquil Landscape' },
                 { src: 'assets/images/purple/habulus-location.jpg', alt: 'Habulus Tranquil Location Map' }
               ])}
@@ -236,10 +240,10 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">PRE-LAUNCH EOI &bull; 40 ACRES</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/user-plot-aerial-fields.png', alt: 'Sarjapur STRR Corridor Land Assembly' },
-                { src: 'assets/images/user-plot-overview.png', alt: 'Sarjapur STRR Layout Model' },
-                { src: 'assets/images/plot-aerial-master.jpg', alt: 'Sarjapur Plotted Master Township' },
-                { src: 'assets/images/plotting-infrastructure.jpg', alt: 'Upcoming Infrastructure Preview' }
+                { src: 'assets/images/user-plot-aerial-fields.webp', alt: 'Sarjapur STRR Corridor Land Assembly' },
+                { src: 'assets/images/user-plot-overview.webp', alt: 'Sarjapur STRR Layout Model' },
+                { src: 'assets/images/plot-aerial-master.webp', alt: 'Sarjapur Plotted Master Township' },
+                { src: 'assets/images/plotting-infrastructure.webp', alt: 'Upcoming Infrastructure Preview' }
               ])}
               <div class="monograph-body">
                 <div class="project-location">${icons.mapPin}<span>Sarjapur &ndash; Attibele STRR Express Corridor, Bengaluru</span></div>
@@ -269,9 +273,9 @@ function getAllProjectCardsMarkup() {
                 <span class="monograph-sanction-code">PRE-BOOKING PHASE &bull; 25 ACRES</span>
               </div>
               ${makeMonographSlider([
-                { src: 'assets/images/user-plot-overview.png', alt: 'North Bengaluru Aerospace Enclave' },
-                { src: 'assets/images/user-plot-aerial-fields.png', alt: 'KIADB Aerospace Parcels' },
-                { src: 'assets/images/plot-layout-avenue.jpg', alt: 'Aerospace Streetscape Preview' },
+                { src: 'assets/images/user-plot-overview.webp', alt: 'North Bengaluru Aerospace Enclave' },
+                { src: 'assets/images/user-plot-aerial-fields.webp', alt: 'KIADB Aerospace Parcels' },
+                { src: 'assets/images/plot-layout-avenue.webp', alt: 'Aerospace Streetscape Preview' },
                 { src: 'assets/images/user-plot-park-aerial.jpg', alt: 'Park Concept Aerial' }
               ])}
               <div class="monograph-body">
@@ -301,7 +305,8 @@ function getAllProjectCardsMarkup() {
 // =========================================================================
 const indexHtml = `${getHead(
   'ASPIRE HOUSING | Built on Trust. Backed by Transparency.',
-  'Aspire Housing — Plotted real estate across Bengaluru. Completed: Madhura Lotus, KHB Surya City Phase-4, Nandi Urban City, Habulus Tranquil. Ongoing: Amritha Varshini, AP Township.'
+  'Aspire Housing — Plotted real estate across Bengaluru. Completed: Madhura Lotus, KHB Surya City Phase-4, Nandi Urban City, Habulus Tranquil. Ongoing: Amritha Varshini, AP Township.',
+  'assets/images/amritha-layout-clean.webp'
 )}
 <body>
   ${getHeader('home')}
@@ -311,7 +316,7 @@ const indexHtml = `${getHead(
     <section id="hero">
       <div class="stick">
         <div class="media">
-          <img id="heroPlate" src="assets/images/amritha-layout-clean.jpg" alt="Amritha Varshini & Aspire Housing Plotted Layout Blueprint" />
+          <img id="heroPlate" src="assets/images/amritha-layout-clean.webp" alt="Amritha Varshini & Aspire Housing Plotted Layout Blueprint" fetchpriority="high" decoding="async" />
           <canvas id="heroCv" aria-hidden="true"></canvas>
         </div>
         <div class="scrimL" aria-hidden="true"></div>
@@ -403,7 +408,7 @@ const indexHtml = `${getHead(
               <a href="amritha-varshini.html" class="more">View Project &rarr;</a>
             </div>
             <div class="card">
-              <img src="assets/images/amritha-layout-clean.jpg" class="plan-fit" alt="Amritha Varshini BMRDA Master Plan" />
+              <img src="assets/images/amritha-layout-clean.webp" class="plan-fit" alt="Amritha Varshini BMRDA Master Plan"  loading="lazy" decoding="async"/>
               <span class="gallery-badge-pill">Ongoing &bull; BMRDA 336 Sites</span>
             </div>
           </div>
@@ -420,7 +425,7 @@ const indexHtml = `${getHead(
               <a href="madhura-lotus.html" class="more">View Project &rarr;</a>
             </div>
             <div class="card">
-              <img src="assets/images/user-plot-pin-land.jpg" alt="Madhura Lotus Kanakapura Road Villa Plots" />
+              <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Kanakapura Road Villa Plots"  loading="lazy" decoding="async"/>
               <span class="gallery-badge-pill">Completed &bull; 90 BMRDA Plots</span>
             </div>
           </div>
@@ -437,7 +442,7 @@ const indexHtml = `${getHead(
               <a href="khb-suryacity.html" class="more">View Project &rarr;</a>
             </div>
             <div class="card">
-              <img src="assets/images/purple/suryacity-1.jpg" alt="KHB Surya City Phase 4 Bannerghatta Road" />
+              <img src="assets/images/purple/suryacity-1.webp" alt="KHB Surya City Phase 4 Bannerghatta Road"  loading="lazy" decoding="async"/>
               <span class="gallery-badge-pill">Completed &bull; 2,400 Acres KHB</span>
             </div>
           </div>
@@ -454,7 +459,7 @@ const indexHtml = `${getHead(
               <a href="nandi-urban-city.html" class="more">View Project &rarr;</a>
             </div>
             <div class="card">
-              <img src="assets/images/purple/nandi-urban-banner.jpg" alt="Nandi Urban City Devanahalli" />
+              <img src="assets/images/purple/nandi-urban-banner.webp" alt="Nandi Urban City Devanahalli"  loading="lazy" decoding="async"/>
               <span class="gallery-badge-pill">Completed &bull; Airport Belt</span>
             </div>
           </div>
@@ -471,7 +476,7 @@ const indexHtml = `${getHead(
               <a href="ap-township.html" class="more">View Project &rarr;</a>
             </div>
             <div class="card">
-              <img src="assets/images/purple/AP-Township.jpg" alt="AP Township Near Electronic City" />
+              <img src="assets/images/purple/AP-Township.webp" alt="AP Township Near Electronic City"  loading="lazy" decoding="async"/>
               <span class="gallery-badge-pill">Ongoing &bull; RERA Sanctioned</span>
             </div>
           </div>
@@ -488,7 +493,7 @@ const indexHtml = `${getHead(
               <a href="habulus-tranquil.html" class="more">View Project &rarr;</a>
             </div>
             <div class="card">
-              <img src="assets/images/purple/habulus-carasoul-1.jpg" alt="Habulus Tranquil Neo Town Electronic City" />
+              <img src="assets/images/purple/habulus-carasoul-1.webp" alt="Habulus Tranquil Neo Town Electronic City"  loading="lazy" decoding="async"/>
               <span class="gallery-badge-pill">Completed &bull; Neo Town E-City</span>
             </div>
           </div>
@@ -546,7 +551,7 @@ const indexHtml = `${getHead(
 
       <div class="proc">
         <div>
-          <div class="stage" data-img="assets/images/services-corporate.jpg" data-cap="Stage 01 / Advisory<br>Growth Corridor Analysis">
+          <div class="stage" data-img="assets/images/services-corporate.webp" data-cap="Stage 01 / Advisory<br>Growth Corridor Analysis">
             <div class="stage-head">
               <span class="stage-badge">01</span>
               <span class="eyebrow" style="margin:0; color:var(--grey);">Real Estate &amp; Investment Advisory</span>
@@ -560,7 +565,7 @@ const indexHtml = `${getHead(
             </ul>
           </div>
 
-          <div class="stage" data-img="assets/images/amritha-layout-clean.jpg" data-cap="Stage 02 / Approvals<br>BMRDA • STRRPA • BIAAPA • RERA">
+          <div class="stage" data-img="assets/images/amritha-layout-clean.webp" data-cap="Stage 02 / Approvals<br>BMRDA • STRRPA • BIAAPA • RERA">
             <div class="stage-head">
               <span class="stage-badge">02</span>
               <span class="eyebrow" style="margin:0; color:var(--grey);">Regulatory Liaison &amp; Approvals</span>
@@ -574,7 +579,7 @@ const indexHtml = `${getHead(
             </ul>
           </div>
 
-          <div class="stage" data-img="assets/images/user-plot-ground-real.jpg" data-cap="Stage 03 / Groundwork<br>Blacktop Roads &amp; Cauvery Lines">
+          <div class="stage" data-img="assets/images/user-plot-ground-real.webp" data-cap="Stage 03 / Groundwork<br>Blacktop Roads &amp; Cauvery Lines">
             <div class="stage-head">
               <span class="stage-badge">03</span>
               <span class="eyebrow" style="margin:0; color:var(--grey);">Feasibility &amp; Infrastructure</span>
@@ -588,7 +593,7 @@ const indexHtml = `${getHead(
             </ul>
           </div>
 
-          <div class="stage" data-img="assets/images/about-advisory.jpg" data-cap="Stage 04 / Handover<br>Electronic A-Khata &amp; Registry">
+          <div class="stage" data-img="assets/images/about-advisory.webp" data-cap="Stage 04 / Handover<br>Electronic A-Khata &amp; Registry">
             <div class="stage-head">
               <span class="stage-badge">04</span>
               <span class="eyebrow" style="margin:0; color:var(--grey);">Legal Documentation &amp; Handover</span>
@@ -605,7 +610,7 @@ const indexHtml = `${getHead(
 
         <div class="pcol">
           <div class="pcard">
-            <div class="lay" style="background-image:url('assets/images/services-corporate.jpg');"></div>
+            <div class="lay" style="background-image:url('assets/images/services-corporate.webp');"></div>
             <div class="cap">Stage 01 / Advisory<br>Growth Corridor Analysis</div>
           </div>
         </div>
@@ -765,7 +770,7 @@ const aboutHtml = `${getHead(
           </div>
           <div class="col-5">
             <div class="glass-card" style="padding:0;">
-              <img src="assets/images/about-advisory.jpg" alt="Aspire Housing Master Planning" style="width:100%; height:400px; object-fit:cover;" />
+              <img src="assets/images/about-advisory.webp" alt="Aspire Housing Master Planning" style="width:100%; height:400px; object-fit:cover;"  loading="lazy" decoding="async"/>
               <div style="padding:1.25rem; border-top:1px solid var(--hairline);">
                 <div style="font-weight:600; font-size:1.1rem;">Structured Real Estate Practice</div>
                 <div style="font-size:13px; color:var(--acc-deep); margin-top:4px;">Direct BMRDA &bull; STRRPA &bull; BIAAPA &bull; RERA Compliance</div>

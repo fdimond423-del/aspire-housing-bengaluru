@@ -248,8 +248,8 @@ function initCellsLoadReveal() {
   const ctx = canvas.getContext('2d');
   const small = isSmallScreen();
   const GC = small ? 5 : 10;
-  const BAR = 280;
-  const STAG = small ? 90 : 52;
+  const BAR = 230;
+  const STAG = small ? 60 : 38;
   const DUR = (GC - 1) * STAG + BAR;
 
   function resizeCells() {
@@ -280,7 +280,7 @@ function initCellsLoadReveal() {
 
   let warmVisit = false;
   try { warmVisit = sessionStorage.getItem('aspire:loaded') === '1'; } catch (e) {}
-  const loaderHoldMs = warmVisit ? 320 : 620;
+  const loaderHoldMs = warmVisit ? 140 : 320;
 
   const heroMedia = document.getElementById('heroPlate') || document.querySelector('.project-detail-hero-bg img');
   let started = false;
@@ -293,7 +293,7 @@ function initCellsLoadReveal() {
 
     if (loader) {
       loader.classList.add('is-leaving');
-      setTimeout(() => { loader.style.display = 'none'; }, 360);
+      setTimeout(() => { loader.style.display = 'none'; }, 260);
     }
 
     setTimeout(() => {
@@ -304,7 +304,7 @@ function initCellsLoadReveal() {
         const ms = now - startTime;
         drawCells(ms);
 
-        if (!charsTriggered && ms >= DUR - 250) {
+        if (!charsTriggered && ms >= DUR - 220) {
           charsTriggered = true;
           introDone = true;
           charsIn(initialTarget, true);
@@ -315,11 +315,11 @@ function initCellsLoadReveal() {
         } else {
           setTimeout(() => {
             canvas.style.display = 'none';
-          }, 80);
+          }, 40);
         }
       }
       requestAnimationFrame(tick);
-    }, 90);
+    }, 45);
   }
 
   setTimeout(() => {
@@ -327,7 +327,7 @@ function initCellsLoadReveal() {
       startReveal();
     } else {
       heroMedia.addEventListener('load', startReveal, { once: true });
-      setTimeout(startReveal, 450);
+      setTimeout(startReveal, 260);
     }
   }, loaderHoldMs);
 }
@@ -350,9 +350,13 @@ function initHeroSequence() {
   const ctx = canvas.getContext('2d');
   const imgSketch = plate;
   const imgBuilt = new Image();
-  imgBuilt.src = 'assets/images/plot-aerial-master.jpg';
+  imgBuilt.decoding = 'async';
+  imgBuilt.onload = () => { if (imgBuilt.decode) imgBuilt.decode().catch(() => {}); };
+  imgBuilt.src = 'assets/images/plot-aerial-master.webp';
   const imgAerial = new Image();
-  imgAerial.src = 'assets/images/purple/suryacity-1.jpg';
+  imgAerial.decoding = 'async';
+  imgAerial.onload = () => { if (imgAerial.decode) imgAerial.decode().catch(() => {}); };
+  imgAerial.src = 'assets/images/purple/suryacity-1.webp';
 
   function sizeCanvas() {
     canvas.width = window.innerWidth;
@@ -366,6 +370,9 @@ function initHeroSequence() {
     imgSketch, imgBuilt, imgAerial,
     tShow: 0,
     lastDrawnKey: '',
+    lastScrimL: -1,
+    lastScrimR: -1,
+    lastCopyAOp: -1,
     lastTime: 0,
     copyAVisible: null,
     copyBVisible: false
@@ -450,15 +457,26 @@ function heroFrame(now) {
     if (s.plate) s.plate.style.visibility = 'visible';
   }
 
-  // Scrim opacity management
-  if (s.scrimL) s.scrimL.style.opacity = String(1 - clamp((s.tShow - 1.5) / 2.2));
-  if (s.scrimR) s.scrimR.style.opacity = String(clamp((heroP - 0.52) / 0.14));
+  // Cached scrim & GPU compositor opacity/transform (zero blur rasterization on scroll)
+  const slOp = Number((1 - clamp((s.tShow - 1.5) / 2.2)).toFixed(3));
+  if (s.scrimL && slOp !== s.lastScrimL) {
+    s.lastScrimL = slOp;
+    s.scrimL.style.opacity = String(slOp);
+  }
+  const srOp = Number(clamp((heroP - 0.52) / 0.14).toFixed(3));
+  if (s.scrimR && srOp !== s.lastScrimR) {
+    s.lastScrimR = srOp;
+    s.scrimR.style.opacity = String(srOp);
+  }
 
-  // Copy A fade & blur out
+  // Copy A GPU fade & gentle lift (no per-frame CPU filter blur)
   if (s.copyA) {
-    const a = 1 - clamp((heroP - 0.45) / 0.1);
-    s.copyA.style.opacity = String(a);
-    s.copyA.style.filter = a < 0.99 ? `blur(${((1 - a) * 6).toFixed(1)}px)` : 'none';
+    const a = Number((1 - clamp((heroP - 0.45) / 0.1)).toFixed(3));
+    if (a !== s.lastCopyAOp) {
+      s.lastCopyAOp = a;
+      s.copyA.style.opacity = String(a);
+      s.copyA.style.transform = a < 0.999 ? `translate3d(0, ${((1 - a) * -18).toFixed(1)}px, 0)` : '';
+    }
     if (introDone) {
       if (heroP < 0.43 && s.copyAVisible !== true) {
         s.copyAVisible = true;
@@ -519,12 +537,14 @@ function initRevealObserver() {
     return;
   }
 
+  const pending = new Set();
   const obs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
         el.classList.add('in');
+        pending.delete(el);
         obs.unobserve(el);
       });
     },
@@ -533,15 +553,32 @@ function initRevealObserver() {
 
   targets.forEach((el) => {
     if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add('in');
-    else obs.observe(el);
+    else {
+      pending.add(el);
+      obs.observe(el);
+    }
   });
 
-  window.addEventListener('scroll', () => {
-    targets.forEach((el) => {
-      if (el.classList.contains('in')) return;
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('in');
-    });
-  }, { passive: true });
+  if (pending.size > 0) {
+    let tickPending = false;
+    function onScrollCheck() {
+      if (tickPending || pending.size === 0) return;
+      tickPending = true;
+      requestAnimationFrame(() => {
+        const limit = window.innerHeight * 0.94;
+        pending.forEach((el) => {
+          if (el.getBoundingClientRect().top < limit) {
+            el.classList.add('in');
+            pending.delete(el);
+            obs.unobserve(el);
+          }
+        });
+        tickPending = false;
+        if (pending.size === 0) window.removeEventListener('scroll', onScrollCheck);
+      });
+    }
+    window.addEventListener('scroll', onScrollCheck, { passive: true });
+  }
 }
 
 /* ==========================================================================
@@ -672,6 +709,8 @@ function galleryFrame() {
   const { pitch, travel, small } = g.getDims();
   const maxScroll = Math.max(1, g.sec.offsetHeight - window.innerHeight);
   const p = clamp(-rect.top / maxScroll);
+  if (g.lastP !== undefined && Math.abs(p - g.lastP) < 0.00015) return;
+  g.lastP = p;
   const x = -p * travel;
 
   g.meta.forEach((m, i) => {
@@ -724,6 +763,18 @@ function initProcessSequence() {
   const card = sec.querySelector('.pcard');
   const cap = sec.querySelector('.pcard .cap');
   if (!stages.length || !card) return;
+
+  // Preload all stage wipe images in background so clip-path wipe never hits blank frame
+  setTimeout(() => {
+    stages.forEach((st) => {
+      const url = st.getAttribute('data-img');
+      if (url) {
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = url;
+      }
+    });
+  }, 500);
 
   processState = {
     sec,
@@ -805,6 +856,8 @@ function bandFrame() {
   const b = bandState;
   const rect = b.band.getBoundingClientRect();
   if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+  if (b.lastTop !== undefined && Math.abs(rect.top - b.lastTop) < 0.25) return;
+  b.lastTop = rect.top;
 
   if (b.img && !isMotionOff()) {
     b.img.style.transform = `translate3d(0, ${(rect.top * 0.05).toFixed(2)}px, 0)`;
@@ -820,6 +873,7 @@ function bandFrame() {
    ========================================================================== */
 let innerHeroImg = null;
 let innerHeroSec = null;
+let innerHeroLastTop = null;
 
 function initInnerHeroParallax() {
   innerHeroSec = document.querySelector('.project-detail-hero');
@@ -830,6 +884,8 @@ function innerHeroFrame() {
   if (!innerHeroSec || !innerHeroImg || isMotionOff()) return;
   const r = innerHeroSec.getBoundingClientRect();
   if (r.bottom < 0 || r.top > window.innerHeight) return;
+  if (innerHeroLastTop !== null && Math.abs(r.top - innerHeroLastTop) < 0.25) return;
+  innerHeroLastTop = r.top;
   const py = (-r.top * 0.12).toFixed(2);
   innerHeroImg.style.transform = `translate3d(0, calc(-4% + ${py}px), 0) scale(1.06)`;
 }
@@ -837,28 +893,42 @@ function innerHeroFrame() {
 function initInteractiveMicroPhysics() {
   if (isMotionOff() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  // Magnetic tactile hover on primary buttons
+  // RAF-throttled magnetic tactile hover on primary buttons
   document.querySelectorAll('.mag-btn, .pill-cta').forEach((btn) => {
+    let raf = 0;
     btn.addEventListener('mousemove', (e) => {
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
-      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+        btn.classList.add('is-tilting');
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        raf = 0;
+      });
     });
     btn.addEventListener('mouseleave', () => {
+      btn.classList.remove('is-tilting');
       btn.style.transform = '';
     });
   });
 
-  // Subtle 3D perspective card tilt on fine pointer desktops
+  // RAF-throttled 3D perspective card tilt without CSS transition drag
   document.querySelectorAll('.monograph-card, .testimonial-card, .pillar-card').forEach((card) => {
+    let raf = 0;
     card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(1200px) rotateX(${(-py * 2.4).toFixed(2)}deg) rotateY(${(px * 2.8).toFixed(2)}deg) translateY(-3px)`;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.classList.add('is-tilting');
+        card.style.transform = `perspective(1200px) rotateX(${(-py * 2.4).toFixed(2)}deg) rotateY(${(px * 2.8).toFixed(2)}deg) translateY(-3px)`;
+        raf = 0;
+      });
     });
     card.addEventListener('mouseleave', () => {
+      card.classList.remove('is-tilting');
       card.style.transform = '';
     });
   });
@@ -949,13 +1019,44 @@ function initProjectSliders() {
       });
     }
 
+    function hydrateSlide(sl) {
+      if (!sl) return;
+      const ds = sl.getAttribute('data-src');
+      if (ds) {
+        sl.setAttribute('src', ds);
+        sl.removeAttribute('data-src');
+      }
+    }
+
     function go(i) {
       current = (i + slides.length) % slides.length;
+      hydrateSlide(slides[current]);
+      hydrateSlide(slides[(current + 1) % slides.length]);
       slides.forEach((sl, sIdx) => sl.classList.toggle('active', sIdx === current));
       dots.forEach((d, dIdx) => d.classList.toggle('active', dIdx === current));
       if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
       animateProgress();
     }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    // Only hydrate & run auto-advance timer when slider is near/in viewport
+    const sliderObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          hydrateSlide(slides[current]);
+          hydrateSlide(slides[(current + 1) % slides.length]);
+          paused = false;
+          start();
+        } else {
+          paused = true;
+          stop();
+        }
+      });
+    }, { rootMargin: '150px 0px' });
+    sliderObs.observe(slider);
 
     function start() {
       if (timer) clearInterval(timer);
@@ -991,7 +1092,7 @@ function initProjectSliders() {
       setTimeout(() => { paused = false; }, 1800);
     }, { passive: true });
 
-    setTimeout(start, 350 + (idx % 4) * 350);
+    // Timer now managed automatically by sliderObs visibility observer
   });
 }
 
