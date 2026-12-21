@@ -270,7 +270,7 @@ const careersHtml = `${getHead(
                 <button type="submit" class="btn-primary mag-btn" style="width:100%; padding:14px; border-radius:12px;">Submit Application &rarr;</button>
               </form>
               <div style="margin-top:1.25rem; font-size:0.8rem; color:var(--text-dim); text-align:center;">
-                Connect directly via WhatsApp: <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20I%20would%20like%20to%20apply%20for%20a%20career%20opportunity." target="_blank" rel="noopener" style="color:var(--orange);">+91 99453 80337</a>
+                Email resume: <a href="mailto:vijay.ka11@gmail.com" style="color:var(--orange-bright); font-weight:600;">vijay.ka11@gmail.com</a> &bull; WhatsApp: <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20I%20would%20like%20to%20apply%20for%20a%20career%20opportunity." target="_blank" rel="noopener" style="color:var(--orange-bright); font-weight:600;">+91 99453 80337</a>
               </div>
             </div>
           </div>
@@ -285,8 +285,8 @@ const careersHtml = `${getHead(
 
 // 10. CONTACT.HTML (Contact Us & Corporate Office Directory)
 const contactHtml = `${getHead(
-  "Contact Us | ASPIRE HOUSING — Bengaluru Real Estate Advisory",
-  "Contact Aspire Housing in Bengaluru. Call or WhatsApp +91 99453 80337 to schedule a project consultation or guided site visit."
+  "Contact Us | ASPIRE HOUSING — Jayanagar Office, Bengaluru",
+  "Visit Aspire Housing at #1571, 2nd Floor, Lakshmi Arcade, East End Main Road, Jayanagar 9th Block, Bengaluru-560069. Call or WhatsApp +91 99453 80337 or email vijay.ka11@gmail.com."
 )}
 <body>
   ${getHeader('contact')}
@@ -315,27 +315,30 @@ const contactHtml = `${getHead(
               <span class="section-tag">Executive Headquarters</span>
               <h3 style="font-size:1.6rem; font-weight:800; color:var(--ink-primary); margin:0.5rem 0 1.5rem;">Corporate Office Directory</h3>
               
-              <div style="margin-bottom:1.6rem;">
-                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Registered Office Address</div>
-                <div style="color:var(--ink-primary); font-size:1.05rem; font-weight:600; line-height:1.6;">
-                  Aspire Housing<br>
-                  Bengaluru, Karnataka, India<br>
-                  <span style="font-size:0.88rem; font-weight:400; color:var(--text-muted);">Updated office address &amp; official email will be published shortly.</span>
+              <div style="margin-bottom:1.5rem;">
+                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Complete Office Address</div>
+                <div style="color:var(--ink-primary); font-size:1.03rem; font-weight:600; line-height:1.6;">
+                  #1571, 2nd Floor, Lakshmi Arcade,<br>
+                  East End Main Road, Jayanagar 9th Block,<br>
+                  Bengaluru-560069
                 </div>
+                <a href="https://maps.app.goo.gl/5tAsLD6fojQwQHV88" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:5px; margin-top:8px; color:var(--orange-bright); font-size:0.88rem; font-weight:600; text-decoration:underline;">
+                  Open Google Maps Location &rarr;
+                </a>
               </div>
 
-              <div style="margin-bottom:1.6rem;">
-                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Direct Telephone &amp; WhatsApp</div>
+              <div style="margin-bottom:1.5rem;">
+                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">WhatsApp &amp; Calling Number</div>
                 <div style="font-size:1.35rem; font-weight:900;">
                   <a href="tel:+919945380337" style="color:var(--ink-primary); text-decoration:none;">+91 99453 80337</a>
                 </div>
                 <p style="color:var(--text-dim); font-size:0.82rem; margin-top:4px;">Available Monday &ndash; Sunday (9:00 AM &ndash; 7:30 PM IST)</p>
               </div>
 
-              <div style="margin-bottom:1.8rem;">
-                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Consultation Desk</div>
-                <div style="font-size:0.95rem; color:var(--text-muted);">
-                  Submit the form beside this card or tap WhatsApp to receive brochures, sanctioned drawings, and price sheets instantly.
+              <div style="margin-bottom:1.6rem;">
+                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Official Email Address</div>
+                <div style="font-size:1.05rem; font-weight:600;">
+                  <a href="mailto:vijay.ka11@gmail.com" style="color:var(--orange-bright); text-decoration:none;">vijay.ka11@gmail.com</a>
                 </div>
               </div>
 
@@ -413,9 +416,9 @@ const contactHtml = `${getHead(
     <section class="section" style="background:var(--bg-main);">
       <div class="section-container">
         <div class="section-header">
-          <span class="section-tag">Guided Site Tours</span>
-          <h2 class="section-title js-scroll-split">Schedule a Private Site Visit Across Bengaluru</h2>
-          <p class="section-subtitle">Guided inspections available across South &amp; North Bengaluru corridors with dedicated developer advisory support.</p>
+          <span class="section-tag">Visit Our Office</span>
+          <h2 class="section-title js-scroll-split">Aspire Housing &mdash; Jayanagar 9th Block</h2>
+          <p class="section-subtitle">#1571, 2nd Floor, Lakshmi Arcade, East End Main Road, Jayanagar 9th Block, Bengaluru-560069</p>
         </div>
 
         <div class="glass-card" style="padding:0; overflow:hidden; border:1px solid var(--border-medium);">
@@ -423,21 +426,21 @@ const contactHtml = `${getHead(
             <div style="display:flex; align-items:center; gap:10px;">
               <span style="color:var(--orange);">${icons.mapPin}</span>
               <div>
-                <div style="font-size:1.15rem; font-weight:700; color:#FFFFFF;">Aspire Housing &mdash; Bengaluru Advisory Desk</div>
-                <div style="font-size:0.85rem; color:rgba(255,255,255,0.75); margin-top:2px;">Attibele &bull; Kanakapura Rd &bull; Bannerghatta Rd &bull; Electronic City &bull; Devanahalli</div>
+                <div style="font-size:1.15rem; font-weight:700; color:#FFFFFF;">#1571, 2nd Floor, Lakshmi Arcade</div>
+                <div style="font-size:0.85rem; color:rgba(255,255,255,0.75); margin-top:2px;">East End Main Road, Jayanagar 9th Block, Bengaluru-560069</div>
               </div>
             </div>
-            <a href="https://maps.google.com/?q=Bengaluru+Karnataka" target="_blank" rel="noopener" class="btn-secondary mag-btn" style="font-size:0.85rem;">
-              Open Bengaluru Map &rarr;
+            <a href="https://maps.app.goo.gl/5tAsLD6fojQwQHV88" target="_blank" rel="noopener" class="btn-secondary mag-btn" style="font-size:0.85rem;">
+              Open in Google Maps &rarr;
             </a>
           </div>
           <div style="height:350px; background:var(--bg-basalt); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
-            <img src="assets/images/hero-plotting-main.jpg" alt="Bangalore Prime Corridor" style="width:100%; height:100%; object-fit:cover; opacity:0.35;" />
+            <img src="assets/images/hero-plotting-main.jpg" alt="Aspire Housing Office Location Bengaluru" style="width:100%; height:100%; object-fit:cover; opacity:0.35;" />
             <div style="position:absolute; background:rgba(12,10,9,0.92); color:#FFFFFF; backdrop-filter:blur(12px); padding:1.8rem 2.4rem; border-radius:18px; border:1px solid var(--orange-border); text-align:center;">
-              <div style="color:var(--orange-bright); margin-bottom:0.6rem; display:flex; justify-content:center;">${icons.building}</div>
+              <div style="color:#FD4400; margin-bottom:0.6rem; display:flex; justify-content:center;">${icons.building}</div>
               <div style="font-size:1.2rem; font-weight:800; color:#FFFFFF;">ASPIRE HOUSING</div>
-              <div style="font-size:0.85rem; color:#FD4400; margin-top:4px; font-weight:600;">Bengaluru Plotted Estates &amp; Villa Communities</div>
-              <div style="font-size:0.82rem; color:rgba(255,255,255,0.78); margin-top:8px;">Direct Line &amp; WhatsApp: +91 99453 80337</div>
+              <div style="font-size:0.85rem; color:#FD4400; margin-top:4px; font-weight:600;">Lakshmi Arcade, Jayanagar 9th Block, Bengaluru-560069</div>
+              <div style="font-size:0.82rem; color:rgba(255,255,255,0.78); margin-top:8px;">Call / WhatsApp: +91 99453 80337 &bull; vijay.ka11@gmail.com</div>
             </div>
           </div>
         </div>
