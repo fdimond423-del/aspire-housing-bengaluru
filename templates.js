@@ -2,342 +2,336 @@ const fs = require('fs');
 const path = require('path');
 const icons = require('./icons');
 
-// Common components
+/**
+ * Shared <head> with Inter Tight variable typeface (100..900),
+ * synchronous manual scroll restoration, and clean white theme gating.
+ */
+function getHead(title, description) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <script>
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    (function () {
+      try {
+        var saved = localStorage.getItem('aspire:motion');
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.documentElement.dataset.motion = saved ? saved : (reduced ? 'off' : 'on');
+      } catch (e) {
+        document.documentElement.dataset.motion = 'on';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>`;
+}
+
 function getHeader(activePage = 'home') {
   const isHome = (activePage === 'home');
-  const preloaderHtml = isHome ? `
-  <!-- Animated Logo Preloader (Only Logo - High Impact Presentation) -->
-  <div id="logoIntroPreloader">
-    <div class="intro-ambient-glow"></div>
-    <div class="intro-logo-box">
-      <svg class="intro-logo-svg" viewBox="0 0 320 280">
-        <defs>
-          <linearGradient id="introSunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FF6B00" />
-            <stop offset="50%" stop-color="#FF5100" />
-            <stop offset="100%" stop-color="#E53900" />
-          </linearGradient>
-          <linearGradient id="introGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFA040" stop-opacity="0.6" />
-            <stop offset="100%" stop-color="#FF3D00" stop-opacity="0" />
-          </linearGradient>
-          <filter id="introSunFilter" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="8" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-
-        <!-- Centered Glowing Sun Disc -->
-        <circle cx="160" cy="98" r="58" fill="url(#introSunGrad)" />
-        <circle cx="160" cy="98" r="68" fill="url(#introGlow)" filter="url(#introSunFilter)" opacity="0.35" />
-
-        <!-- Symmetrical 3-Tier Architectural Chevron Peak -->
-        <polygon points="160,24 184,80 160,70 136,80" fill="#0D0E12" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
-        <polygon points="160,24 184,80 160,70" fill="#181B22" />
-
-        <polygon points="160,54 200,108 160,96 120,108" fill="#0D0E12" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
-        <polygon points="160,54 200,108 160,96" fill="#1C2028" />
-
-        <polygon points="160,78 218,136 160,122 102,136" fill="#0D0E12" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
-        <polygon points="160,78 218,136 160,122" fill="#222733" />
-
-        <!-- Symmetrical Center Spine -->
-        <line x1="160" y1="24" x2="160" y2="122" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
-
-        <!-- Perfectly Centered Typography -->
-        <text x="162" y="196" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="44" font-weight="900" letter-spacing="4" fill="#FFFFFF">ASPIRE</text>
-        <text x="166" y="234" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" letter-spacing="12" fill="#FF5500">HOUSING</text>
-        <text x="161.5" y="258" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600" letter-spacing="3" fill="#94A3B8">BUILT ON TRUST. BACKED BY TRANSPARENCY.</text>
-      </svg>
-      <div class="intro-loading-bar">
-        <div class="intro-loading-progress"></div>
-      </div>
-    </div>
-  </div>
-  ` : '';
-
   const isProjectsActive = ['projects', 'madhura', 'amritha', 'khb', 'nandi', 'ap', 'habulus'].includes(activePage);
 
   return `
-  ${preloaderHtml}
-
-  <!-- Header & Navigation -->
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="index.html" class="brand-logo-link" title="Aspire Housing Home">
-        <img src="assets/logo-icon.svg" alt="Aspire Housing Logo" class="brand-logo-img" />
-        <div class="brand-text-block">
-          <span class="brand-title">ASPIRE</span>
-          <span class="brand-subtitle">HOUSING</span>
-        </div>
+  <!-- Floating Architectural Pill Navigation (Desktop & Adaptive Mobile) -->
+  <header class="pill-nav-wrap" id="siteHeader">
+    <nav class="pill-nav" aria-label="Main Navigation">
+      <a href="index.html" class="pill-brand" title="Aspire Housing Home">
+        <svg class="pill-mark" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+          <path d="M2 15L9.5 3.5L14 10L18.5 3.5L26 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.5 15L14 8.5L18.5 15" stroke="#C07A58" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="pill-brand-name">ASPIRE</span>
       </a>
 
-      <nav class="main-nav">
-        <a href="index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
-        <a href="about.html" class="nav-link ${activePage === 'about' ? 'active' : ''}">About Us</a>
-        
+      <div class="pill-links">
+        <a href="index.html" class="pill-link ${activePage === 'home' ? 'active' : ''}">Home</a>
+        <a href="about.html" class="pill-link ${activePage === 'about' ? 'active' : ''}">About Us</a>
+
         <div class="nav-item-dropdown">
-          <a href="projects.html" class="nav-link dropdown-trigger ${isProjectsActive ? 'active' : ''}">
-            Projects
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          <a href="projects.html" class="pill-link dropdown-trigger ${isProjectsActive ? 'active' : ''}">
+            <span>Projects</span>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
           </a>
-          <div class="dropdown-menu" style="min-width:340px; padding:12px;">
-            <a href="projects.html" class="dropdown-item" style="border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:6px;">
-              <span class="dropdown-title" style="color:var(--orange-bright);">★ Complete Projects Directory</span>
-              <span class="dropdown-sub">Completed • Ongoing • Upcoming Segments</span>
+          <div class="dropdown-menu" role="menu">
+            <a href="projects.html" class="dropdown-item dropdown-item--lead">
+              <span class="dropdown-title">All Master Developments</span>
+              <span class="dropdown-sub">Completed &bull; Ongoing &bull; Upcoming Directory</span>
             </a>
 
-            <!-- Ongoing Projects -->
-            <div style="font-size:0.7rem; font-weight:800; letter-spacing:1px; color:#10b981; padding:6px 12px 2px; text-transform:uppercase;">ONGOING DEVELOPMENTS</div>
-            <a href="amritha-varshini.html" class="dropdown-item">
-              <span class="dropdown-title">Amritha Varshini (Flagship)</span>
-              <span class="dropdown-sub">23-Acre BMRDA • 336 Plots • Attibele / Suryacity-3</span>
-            </a>
-            <a href="ap-township.html" class="dropdown-item">
-              <span class="dropdown-title">AP Township</span>
-              <span class="dropdown-sub">30-Acre BMRDA & RERA • 500 Plots near E-City</span>
-            </a>
-
-            <!-- Completed Projects -->
-            <div style="font-size:0.7rem; font-weight:800; letter-spacing:1px; color:var(--orange); padding:8px 12px 2px; text-transform:uppercase; border-top:1px solid rgba(255,255,255,0.06); margin-top:4px;">COMPLETED DEVELOPMENTS</div>
+            <div class="dropdown-group-label dropdown-group-label--completed">Completed Projects</div>
             <a href="madhura-lotus.html" class="dropdown-item">
-              <span class="dropdown-title">Madhura Lotus (New)</span>
-              <span class="dropdown-sub">6-Acre BMRDA • 90 Villa Plots • Kaggalipura NH-948</span>
+              <span class="dropdown-title">Madhura Lotus</span>
+              <span class="dropdown-sub">6-Acre BMRDA &bull; 90 Plots &bull; Kanakapura Rd</span>
             </a>
             <a href="khb-suryacity.html" class="dropdown-item">
-              <span class="dropdown-title">KHB Surya City Phase-4</span>
-              <span class="dropdown-sub">2,400-Acre Mega Township (₹46.80L+)</span>
+              <span class="dropdown-title">KHB Surya City Phase&ndash;4</span>
+              <span class="dropdown-sub">2,400-Acre Mega Township &bull; Jigani / Bannerghatta</span>
             </a>
             <a href="nandi-urban-city.html" class="dropdown-item">
               <span class="dropdown-title">Nandi Urban City</span>
-              <span class="dropdown-sub">12-Acre BIAAPA Villa Plots near Airport</span>
+              <span class="dropdown-sub">12-Acre BIAAPA Villa Plots &bull; Devanahalli</span>
             </a>
             <a href="habulus-tranquil.html" class="dropdown-item">
               <span class="dropdown-title">Habulus Tranquil</span>
-              <span class="dropdown-sub">5-Acre Gated Community (₹90L+) • Neo Town</span>
+              <span class="dropdown-sub">5-Acre Residences &bull; Neo Town Electronic City</span>
+            </a>
+
+            <div class="dropdown-group-label dropdown-group-label--ongoing">Ongoing Projects</div>
+            <a href="amritha-varshini.html" class="dropdown-item">
+              <span class="dropdown-title">Amritha Varshini (Flagship)</span>
+              <span class="dropdown-sub">23-Acre BMRDA &bull; 336 Sites &bull; Attibele</span>
+            </a>
+            <a href="ap-township.html" class="dropdown-item">
+              <span class="dropdown-title">AP Township</span>
+              <span class="dropdown-sub">30-Acre BMRDA &amp; RERA &bull; Electronic City</span>
+            </a>
+
+            <div class="dropdown-group-label dropdown-group-label--upcoming">Upcoming Projects</div>
+            <a href="projects.html?segment=upcoming#upcoming" class="dropdown-item">
+              <span class="dropdown-title">Sarjapur STRR &amp; Aerospace Hubs</span>
+              <span class="dropdown-sub">Pre-Launch Plotted Enclaves &bull; South &amp; North Bengaluru</span>
             </a>
           </div>
         </div>
 
-        <a href="services.html" class="nav-link ${activePage === 'services' ? 'active' : ''}">Services</a>
-        <a href="careers.html" class="nav-link ${activePage === 'careers' ? 'active' : ''}">Careers</a>
-        <a href="contact.html" class="nav-link ${activePage === 'contact' ? 'active' : ''}">Contact Us</a>
-      </nav>
+        <a href="services.html" class="pill-link ${activePage === 'services' ? 'active' : ''}">Services</a>
+        <a href="careers.html" class="pill-link ${activePage === 'careers' ? 'active' : ''}">Careers</a>
+        <a href="contact.html" class="pill-link ${activePage === 'contact' ? 'active' : ''}">Contact Us</a>
+      </div>
 
-      <div class="nav-actions">
-        <a href="tel:+919945380337" class="header-phone">
+      <div class="pill-actions">
+        <a href="tel:+919945380337" class="pill-phone-chip" title="Call +91 99453 80337">
           ${icons.phone}
-          <span>+91 99453 80337</span>
+          <span>99453 80337</span>
         </a>
-        <button class="btn-primary" data-open-modal="visit">
-          <span>Schedule Visit</span>
-        </button>
-        <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <button type="button" class="pill-cta" data-open-modal="visit">Get a quote</button>
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-      <span style="font-weight:800; font-size:1.2rem; color:#fff;">ASPIRE HOUSING</span>
-      <button id="mobileDrawerClose" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
-    </div>
-    <a href="index.html" class="mobile-nav-link ${activePage === 'home' ? 'active' : ''}">Home &rarr;</a>
-    <a href="about.html" class="mobile-nav-link ${activePage === 'about' ? 'active' : ''}">About Us &rarr;</a>
-    <a href="projects.html" class="mobile-nav-link ${activePage === 'projects' ? 'active' : ''}">All Projects Directory &rarr;</a>
-    
-    <!-- Ongoing Section Mobile -->
-    <div style="padding-left:0.75rem; display:flex; flex-direction:column; gap:0.5rem; border-left:2px solid #10b981; margin:0.4rem 0;">
-      <span style="font-size:0.72rem; font-weight:800; color:#10b981; text-transform:uppercase;">ONGOING DEVELOPMENTS</span>
-      <a href="amritha-varshini.html" style="color:var(--orange-bright); text-decoration:none; font-size:0.92rem; font-weight:700;">★ Amritha Varshini (23-Acre BMRDA)</a>
-      <a href="ap-township.html" style="color:var(--text-muted); text-decoration:none; font-size:0.92rem;">• AP Township BMRDA (30 Acres)</a>
+  <!-- Mobile Architectural Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="mobile-drawer-brand">ASPIRE HOUSING &times; PURPLE PALMS</span>
+      <button type="button" id="mobileDrawerClose" class="mobile-drawer-close" aria-label="Close Menu">&times;</button>
     </div>
 
-    <!-- Completed Section Mobile -->
-    <div style="padding-left:0.75rem; display:flex; flex-direction:column; gap:0.5rem; border-left:2px solid var(--orange); margin:0.6rem 0;">
-      <span style="font-size:0.72rem; font-weight:800; color:var(--orange); text-transform:uppercase;">COMPLETED DEVELOPMENTS</span>
-      <a href="madhura-lotus.html" style="color:var(--orange-bright); text-decoration:none; font-size:0.92rem; font-weight:700;">★ Madhura Lotus (6-Acre BMRDA)</a>
-      <a href="khb-suryacity.html" style="color:var(--text-muted); text-decoration:none; font-size:0.92rem;">• KHB Surya City Phase-4 (2,400 Acres)</a>
-      <a href="nandi-urban-city.html" style="color:var(--text-muted); text-decoration:none; font-size:0.92rem;">• Nandi Urban City Devanahalli</a>
-      <a href="habulus-tranquil.html" style="color:var(--text-muted); text-decoration:none; font-size:0.92rem;">• Habulus Tranquil Neo Town</a>
+    <div class="mobile-drawer-nav">
+      <a href="index.html" class="mobile-nav-link ${activePage === 'home' ? 'active' : ''}"><span>Home</span><span>&rarr;</span></a>
+      <a href="about.html" class="mobile-nav-link ${activePage === 'about' ? 'active' : ''}"><span>About Us</span><span>&rarr;</span></a>
+      <a href="projects.html" class="mobile-nav-link ${activePage === 'projects' ? 'active' : ''}"><span>Projects Directory</span><span>&rarr;</span></a>
+
+      <div class="mobile-sub-portfolio">
+        <div class="mobile-sub-heading">Completed</div>
+        <a href="madhura-lotus.html">Madhura Lotus &bull; Kanakapura Rd</a>
+        <a href="khb-suryacity.html">KHB Surya City Phase-4</a>
+        <a href="nandi-urban-city.html">Nandi Urban City &bull; Devanahalli</a>
+        <a href="habulus-tranquil.html">Habulus Tranquil &bull; Neo Town</a>
+
+        <div class="mobile-sub-heading" style="margin-top:0.65rem;">Ongoing</div>
+        <a href="amritha-varshini.html">Amritha Varshini (23 Acres BMRDA)</a>
+        <a href="ap-township.html">AP Township (30 Acres RERA)</a>
+
+        <div class="mobile-sub-heading" style="margin-top:0.65rem;">Upcoming</div>
+        <a href="projects.html?segment=upcoming#upcoming">Sarjapur STRR &amp; Aerospace Enclaves</a>
+      </div>
+
+      <a href="services.html" class="mobile-nav-link ${activePage === 'services' ? 'active' : ''}"><span>Services</span><span>&rarr;</span></a>
+      <a href="careers.html" class="mobile-nav-link ${activePage === 'careers' ? 'active' : ''}"><span>Careers</span><span>&rarr;</span></a>
+      <a href="contact.html" class="mobile-nav-link ${activePage === 'contact' ? 'active' : ''}"><span>Contact Us</span><span>&rarr;</span></a>
     </div>
 
-    <a href="services.html" class="mobile-nav-link ${activePage === 'services' ? 'active' : ''}">Strategic Services &rarr;</a>
-    <a href="careers.html" class="mobile-nav-link ${activePage === 'careers' ? 'active' : ''}">Careers & Culture &rarr;</a>
-    <a href="contact.html" class="mobile-nav-link ${activePage === 'contact' ? 'active' : ''}">Contact & Office &rarr;</a>
-    <div style="margin-top:2rem;">
-      <a href="tel:+919945380337" class="btn-primary" style="width:100%; text-align:center;">Call +91 99453 80337</a>
+    <div class="mobile-drawer-foot">
+      <a href="tel:+919945380337" class="btn-dark" style="width:100%; justify-content:center;">Call +91 99453 80337</a>
+      <button type="button" class="btn-outline" data-open-modal="visit" style="width:100%; justify-content:center; margin-top:0.6rem;">Request a Quote / Site Visit</button>
     </div>
   </div>
+  ${isHome ? '<canvas class="cells" id="cells" aria-hidden="true"></canvas>' : ''}
   `;
 }
 
 function getFooter() {
   return `
-  <!-- Footer -->
+  <!-- Crisp White Corporate Footer (Purple Palms Allied Architecture) -->
   <footer class="site-footer">
     <div class="section-container">
       <div class="footer-top">
         <div>
-          <a href="index.html" class="brand-logo-link" style="margin-bottom:1.2rem;">
-            <img src="assets/logo-icon.svg" alt="Aspire Housing Logo" style="width:40px; height:40px;" />
-            <div class="brand-text-block">
-              <span class="brand-title">ASPIRE</span>
-              <span class="brand-subtitle">HOUSING</span>
+          <a href="index.html" class="footer-brand-lockup">
+            <img src="assets/logo-icon.svg" alt="Aspire Housing" width="38" height="38" />
+            <div>
+              <div class="footer-brand-title">ASPIRE HOUSING</div>
+              <div class="footer-brand-sub">In Alliance With The Purple Palms</div>
             </div>
           </a>
-          <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.7; max-width:340px; margin-bottom:1.2rem;">
-            Built on Trust. Backed by Transparency. In strategic association with <strong>The Purple Palms</strong> (<a href="https://thepurplepalms.com/" target="_blank" rel="noopener" style="color:var(--orange-bright); text-decoration:underline;">thepurplepalms.com</a>). Delivering clients unmatched project clarity, government-approved layouts, and high-growth real estate investments across Bengaluru.
+          <p class="footer-manifesto">
+            Built on Trust. Backed by Transparency. Referring corporate structure and transparent land stewardship of <a href="https://thepurplepalms.com/" target="_blank" rel="noopener">The Purple Palms Estate</a> across Bengaluru’s fastest-growing corridors.
           </p>
-          <div style="display:flex; gap:0.75rem;">
-            <a href="tel:+919945380337" class="btn-secondary" style="font-size:0.8rem; padding:8px 16px;">
+          <div class="footer-cta-strip">
+            <a href="tel:+919945380337" class="btn-dark" style="padding:10px 18px; font-size:0.84rem;">
               ${icons.phone}
               <span>+91 99453 80337</span>
             </a>
-            <a href="https://wa.me/919945380337" target="_blank" class="btn-secondary" style="font-size:0.8rem; padding:8px 16px; color:#25d366; border-color:rgba(37,211,102,0.4);">
+            <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20please%20share%20details%20for%20your%20Bengaluru%20projects." target="_blank" rel="noopener" class="btn-outline" style="padding:10px 18px; font-size:0.84rem; border-color:#1D7A4C; color:#145836;">
               ${icons.whatsapp}
-              <span>WhatsApp</span>
+              <span>WhatsApp Desk</span>
             </a>
           </div>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Portfolio Segments</h4>
-          <div style="font-size:0.75rem; font-weight:800; color:#10b981; margin-bottom:4px; letter-spacing:0.5px;">ONGOING PROJECTS</div>
-          <ul class="footer-links-list" style="margin-bottom:1rem;">
-            <li><a href="amritha-varshini.html" class="footer-link" style="color:var(--orange-bright); font-weight:600;">★ Amritha Varshini (23-Acre BMRDA)</a></li>
-            <li><a href="ap-township.html" class="footer-link">AP Township (30-Acre BMRDA)</a></li>
+          <h4 class="footer-col-title">Completed Projects</h4>
+          <ul class="footer-links-list" style="margin-bottom:1.4rem;">
+            <li><a href="madhura-lotus.html" class="footer-link">Madhura Lotus</a></li>
+            <li><a href="khb-suryacity.html" class="footer-link">KHB Surya City Phase&ndash;4</a></li>
+            <li><a href="nandi-urban-city.html" class="footer-link">Nandi Urban City</a></li>
+            <li><a href="habulus-tranquil.html" class="footer-link">Habulus Tranquil</a></li>
           </ul>
-
-          <div style="font-size:0.75rem; font-weight:800; color:var(--orange); margin-bottom:4px; letter-spacing:0.5px;">COMPLETED PROJECTS</div>
+          <h4 class="footer-col-title">Ongoing &amp; Upcoming</h4>
           <ul class="footer-links-list">
-            <li><a href="madhura-lotus.html" class="footer-link" style="color:var(--orange-bright);">★ Madhura Lotus (Kanakapura Rd)</a></li>
-            <li><a href="khb-suryacity.html" class="footer-link">KHB Surya City Phase-4</a></li>
-            <li><a href="nandi-urban-city.html" class="footer-link">Nandi Urban City Devanahalli</a></li>
-            <li><a href="habulus-tranquil.html" class="footer-link">Habulus Tranquil Apartments</a></li>
-            <li><a href="projects.html" class="footer-link" style="color:var(--text-muted); font-size:0.82rem;">View All Segments Directory &rarr;</a></li>
+            <li><a href="amritha-varshini.html" class="footer-link">Amritha Varshini (Ongoing)</a></li>
+            <li><a href="ap-township.html" class="footer-link">AP Township (Ongoing)</a></li>
+            <li><a href="projects.html?segment=upcoming#upcoming" class="footer-link">STRR &amp; Aerospace Hubs (Upcoming)</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-col-title">Company</h4>
           <ul class="footer-links-list">
-            <li><a href="about.html" class="footer-link">About Aspire Housing</a></li>
-            <li><a href="about.html#values" class="footer-link">7 Core Value Pillars</a></li>
-            <li><a href="services.html" class="footer-link">Strategic Advisory Services</a></li>
-            <li><a href="careers.html" class="footer-link">Careers & Culture</a></li>
-            <li><a href="contact.html" class="footer-link">Corporate Office Directory</a></li>
+            <li><a href="about.html" class="footer-link">About Us &amp; Ethos</a></li>
+            <li><a href="projects.html" class="footer-link">All Projects Directory</a></li>
+            <li><a href="services.html" class="footer-link">Strategic Services</a></li>
+            <li><a href="careers.html" class="footer-link">Careers</a></li>
+            <li><a href="contact.html" class="footer-link">Contact Corporate HQ</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Corporate Office</h4>
-          <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.6; margin-bottom:1rem;">
-            <strong>Aspire Housing Corporate HQ</strong><br>
-            Lakshmi Enclave, #1571, 2nd Floor, East End Main Road, Jayanagar 9th Block, Bangalore – 560069
-          </p>
-          <p style="color:var(--text-dim); font-size:0.82rem;">
-            Group Affiliate: <a href="https://thepurplepalms.com/" target="_blank" rel="noopener" style="color:var(--orange-bright);">The Purple Palms</a><br>
-            Email: <a href="mailto:info@thepurplepalms.com" style="color:var(--orange);">info@thepurplepalms.com</a><br>
-            Direct Desk: <a href="tel:+919945380337" style="color:var(--orange); font-weight:700;">+91 99453 80337</a>
-          </p>
+          <h4 class="footer-col-title">Office Directory</h4>
+          <address class="footer-address">
+            <strong>Aspire Housing / Purple Palms Estate</strong><br>
+            Lakshmi Enclave, #1571, 2nd Floor,<br>
+            East End Main Road, Jayanagar 9th Block,<br>
+            Bangalore &ndash; 560069
+          </address>
+          <div class="footer-direct-meta">
+            <div><span>Email:</span> <a href="mailto:info@thepurplepalms.com">info@thepurplepalms.com</a></div>
+            <div><span>Phone / WA:</span> <a href="tel:+919945380337">+91 99453 80337</a></div>
+            <div><span>Portal:</span> <a href="https://thepurplepalms.com/" target="_blank" rel="noopener">thepurplepalms.com</a></div>
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 ASPIRE HOUSING & THE PURPLE PALMS GROUP. All Rights Reserved. Built with bespoke architectural craftsmanship.</div>
-        <div style="display:flex; gap:1.5rem; margin-top:0.5rem;">
-          <a href="contact.html" class="footer-link">Privacy Policy</a>
-          <a href="contact.html" class="footer-link">RERA Approvals</a>
-          <a href="contact.html" class="footer-link">Site Map</a>
+        <div>&copy; 2026 ASPIRE HOUSING &amp; THE PURPLE PALMS. All Rights Reserved.</div>
+        <div class="footer-util-row">
+          <button type="button" class="footer-motion-btn" id="motionToggleBtn" aria-pressed="true">Animations: On</button>
+          <a href="contact.html" class="footer-link">RERA &amp; Sanctions</a>
+          <a href="projects.html" class="footer-link">Site Map</a>
         </div>
       </div>
 
       <div class="footer-legal-note">
-        <strong>Disclaimer:</strong> The content is for informational purposes only and does not constitute an offer or commitment. Prices, specifications and property availability are subject to change without prior notice. By sharing your contact details, you consent to receive communication via Call, SMS, Email, or WhatsApp (+91 99453 80337), even if DND is active. Approvals: BMRDA Sanctioned (Amritha Varshini APA/LAO No. 142/2012-13, Madhura Lotus BMRDA), KHB Surya City STRRPA/BBMP, RERA PRM/KA/RERA/1251/308/PR/220118/004642 (AP Township), and BIAAPA Devanahalli.
+        <strong>Disclaimer:</strong> Information on this platform is indicative and subject to statutory updates. Submitting details authorizes communication via Call, SMS, Email, or WhatsApp (+91 99453 80337). Sanction records include BMRDA APA/LAO No. 142/2012-13 (Amritha Varshini), BMRDA Kaggalipura (Madhura Lotus), KHB &amp; STRRPA (Surya City Phase-4), RERA PRM/KA/RERA/1251/308/PR/220118/004642 (AP Township), and BIAAPA (Nandi Urban City).
       </div>
     </div>
   </footer>
 
-  <!-- Floating Quick Actions -->
-  <div class="floating-actions">
-    <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20I%20would%20like%20details%20on%20your%20Bangalore%20plotted%20projects" target="_blank" class="floating-btn whatsapp" title="Chat on WhatsApp">
+  <!-- Floating Quick Concierge Dock -->
+  <div class="concierge-dock" aria-label="Direct Contact">
+    <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20I%20would%20like%20project%20details%20and%20rate%20sheets." target="_blank" rel="noopener" class="concierge-btn concierge-btn--wa" title="WhatsApp +91 99453 80337">
       ${icons.whatsapp}
+      <span class="concierge-label">WhatsApp</span>
     </a>
-    <a href="tel:+919945380337" class="floating-btn phone" title="Call Us Directly">
+    <a href="tel:+919945380337" class="concierge-btn concierge-btn--call" title="Call +91 99453 80337">
       ${icons.phone}
     </a>
   </div>
 
-  <!-- Modal Booking Dialog -->
-  <div class="modal-overlay" id="siteVisitModal">
-    <div class="modal-dialog">
-      <button class="modal-close-btn" id="closeModalBtn">&times;</button>
-      <div style="margin-bottom:1.5rem;">
-        <span class="section-tag">Direct Developer Access</span>
-        <h3 style="color:#fff; font-size:1.5rem; font-weight:800; margin-top:4px;">Schedule an Exclusive Site Visit</h3>
-        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Experience the layout, examine original approvals, and inspect infrastructure in person.</p>
+  <!-- Native <dialog> Quote & Site Visit Request -->
+  <dialog class="studio-dialog" id="siteVisitModal" aria-labelledby="visitModalTitle">
+    <div class="studio-dialog-panel">
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+      <div class="dialog-header">
+        <span class="eyebrow">Direct Developer Access</span>
+        <h3 id="visitModalTitle" class="dialog-title">Request a Quote &amp; Site Inspection</h3>
+        <p class="dialog-subtitle">Submit your preferences below—your inquiry is forwarded automatically to our senior advisor on WhatsApp (+91 99453 80337).</p>
       </div>
 
       <form id="modalVisitForm">
         <div class="form-input-group">
-          <label class="form-label">Select Development Project</label>
-          <select id="modalProjectField" class="form-control" style="background:#111520; font-weight:600; color:var(--orange-bright);">
-            <optgroup label="Ongoing Flagship Projects">
-              <option value="Amritha Varshini (23-Acre BMRDA Layout)">Amritha Varshini (23-Acre BMRDA Layout • Attibele / Suryacity-3)</option>
-              <option value="AP Township BMRDA">AP Township (30-Acre BMRDA near E-City)</option>
+          <label class="form-label" for="modalProjectField">Select Project Category &amp; Estate</label>
+          <select id="modalProjectField" class="form-control">
+            <optgroup label="Ongoing Projects">
+              <option value="Amritha Varshini (Ongoing • 23-Acre BMRDA)">Amritha Varshini (Ongoing &bull; 23 Acres BMRDA &bull; Attibele)</option>
+              <option value="AP Township (Ongoing • 30-Acre RERA)">AP Township (Ongoing &bull; 30 Acres BMRDA &amp; RERA &bull; E-City)</option>
             </optgroup>
             <optgroup label="Completed Projects">
-              <option value="Madhura Lotus (6-Acre BMRDA Layout • Kanakapura Road)">Madhura Lotus (6-Acre BMRDA • Kaggalipura, Kanakapura Road)</option>
-              <option value="KHB Surya City Phase-4">KHB Surya City Phase-4 (2,400-Acre Mega Township)</option>
-              <option value="Nandi Urban City Devanahalli">Nandi Urban City (12-Acre BIAAPA near Airport)</option>
-              <option value="Habulus Tranquil Neo Town">Habulus Tranquil (Ultra-Luxury Apartments • Neo Town)</option>
+              <option value="Madhura Lotus (Completed • Kanakapura Road)">Madhura Lotus (Completed &bull; 6 Acres &bull; Kanakapura Rd)</option>
+              <option value="KHB Surya City Phase-4 (Completed • 2,400 Acres)">KHB Surya City Phase&ndash;4 (Completed &bull; Bannerghatta Rd)</option>
+              <option value="Nandi Urban City (Completed • Devanahalli)">Nandi Urban City (Completed &bull; 12 Acres near Airport)</option>
+              <option value="Habulus Tranquil (Completed • Neo Town)">Habulus Tranquil (Completed &bull; Neo Town Electronic City)</option>
             </optgroup>
             <optgroup label="Upcoming Projects">
-              <option value="Sarjapur STRR Corridor Plotted Enclave">Sarjapur STRR Corridor Plotted Enclave (Upcoming)</option>
-              <option value="North Bengaluru Aerospace Plotted Hub">North Bengaluru Aerospace Plotted Hub (Upcoming)</option>
+              <option value="Aspire Palm Meadows STRR (Upcoming)">Aspire Palm Meadows &bull; Sarjapur STRR (Upcoming)</option>
+              <option value="North Bengaluru Aerospace Hub (Upcoming)">North Bengaluru Aerospace Hub (Upcoming)</option>
             </optgroup>
           </select>
         </div>
-        <div class="form-input-group">
-          <label class="form-label">Full Name *</label>
-          <input type="text" class="form-control" placeholder="e.g. Rahul Sharma" required />
+        <div class="form-row-2">
+          <div class="form-input-group">
+            <label class="form-label" for="visitNameInput">Full Name *</label>
+            <input id="visitNameInput" type="text" class="form-control" placeholder="e.g. Rajesh Kumar" required />
+          </div>
+          <div class="form-input-group">
+            <label class="form-label" for="visitPhoneInput">Mobile (WhatsApp) *</label>
+            <input id="visitPhoneInput" type="tel" class="form-control" placeholder="+91 98765 43210" required />
+          </div>
         </div>
         <div class="form-input-group">
-          <label class="form-label">Email Address *</label>
-          <input type="email" class="form-control" placeholder="rahul@example.com" required />
+          <label class="form-label" for="visitEmailInput">Email Address *</label>
+          <input id="visitEmailInput" type="email" class="form-control" placeholder="name@example.com" required />
         </div>
         <div class="form-input-group">
-          <label class="form-label">Mobile Number (WhatsApp Enabled) *</label>
-          <input type="tel" class="form-control" placeholder="+91 98765 43210" required />
+          <label class="form-label" for="visitNoteInput">Plot Dimensions / Visit Date</label>
+          <textarea id="visitNoteInput" class="form-control" rows="2" placeholder="30x40, 30x50, 40x60 or preferred visit day..."></textarea>
         </div>
-        <div class="form-input-group">
-          <label class="form-label">Preferred Date & Message</label>
-          <textarea class="form-control" rows="2" placeholder="Tell us your preferred day/time or specific plot dimensions (e.g. 30x40, 40x60)..."></textarea>
-        </div>
-        <button type="submit" class="btn-primary" style="width:100%; padding:14px; font-size:1rem; border-radius:12px;">Confirm Site Visit Booking &rarr;</button>
+        <button type="submit" class="btn-dark" style="width:100%; justify-content:center; padding:14px;">
+          <span>Send Quote Request to WhatsApp (+91 99453 80337) &rarr;</span>
+        </button>
       </form>
     </div>
-  </div>
+  </dialog>
 
-  <!-- High Resolution Lightbox Modal for Blueprints & Plans -->
-  <div class="modal-overlay" id="planLightboxModal">
-    <div style="position:relative; max-width:96vw; max-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-      <button class="modal-close-btn" id="closeLightboxBtn" style="position:absolute; top:-16px; right:-16px; z-index:20; background:var(--orange); color:#000; font-weight:800; font-size:1.4rem;">&times;</button>
-      <img id="lightboxImg" src="" alt="Plan Enlargement" style="max-width:94vw; max-height:82vh; object-fit:contain; border-radius:12px; border:1px solid rgba(255,255,255,0.15); box-shadow:0 20px 60px rgba(0,0,0,0.9); background:#0a0c12;" />
-      <div id="lightboxCaption" style="color:#fff; font-size:0.95rem; font-weight:600; margin-top:0.8rem; text-align:center; background:rgba(18,21,30,0.85); padding:6px 18px; border-radius:30px; border:1px solid rgba(255,255,255,0.1);"></div>
+  <!-- Native <dialog> High-Resolution Blueprint & Plan Lightbox -->
+  <dialog class="studio-dialog studio-dialog--lightbox" id="planLightboxModal" aria-label="Full Resolution Plan Viewer">
+    <div class="lightbox-frame">
+      <div class="lightbox-topbar">
+        <div id="lightboxCaption" class="lightbox-caption">Full Resolution Master Plan</div>
+        <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="lightbox-canvas">
+        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Full Resolution Architectural View" />
+      </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- AOS Animation Script (High-speed CDN) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <!-- Core Interaction Script -->
+  <!-- Libraries: Lenis Smooth Scroll 1.1.13 + GSAP 3.12.5 Flip & ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
   <script src="js/main.js"></script>
   `;
 }
 
-// Export helpers
-module.exports = { getHeader, getFooter, icons };
+module.exports = { getHead, getHeader, getFooter, icons };
