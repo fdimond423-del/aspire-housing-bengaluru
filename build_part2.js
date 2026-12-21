@@ -776,7 +776,7 @@ const khbHtml = `${getHead(
               <span class="section-tag">Direct Booking Desk</span>
               <h3 style="font-size:1.6rem; font-weight:800; color:var(--ink-primary); margin:0.5rem 0 1rem;">Schedule Your KHB Surya City Site Visit</h3>
               <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">
-                Free executive cab pick-up available from Jayanagar HQ or Silk Board for prospective plot buyers.
+                Free executive cab pick-up available from key Bengaluru pickup points for prospective plot buyers.
               </p>
               <button class="btn-primary mag-btn" data-open-modal="visit" data-project-name="KHB Surya City Phase-4" style="width:100%; padding:14px;">
                 Book Free Inspection Tour &rarr;
@@ -1452,7 +1452,7 @@ const habulusHtml = `${getHead(
 
 const madhuraHtml = `${getHead(
   "Madhura Lotus Kaggalipura Kanakapura Road | ASPIRE HOUSING — 6-Acre BMRDA Villa Plots",
-  "Madhura Lotus by The Purple Palms - 6-Acre BMRDA-approved gated villa community in Kaggalipura on Kanakapura Main Road (NH-948), 10 minutes to Silk Institute Metro. 90 exclusive villa plots ready for immediate registration."
+  "Madhura Lotus by Aspire Housing - 6-Acre BMRDA-approved gated villa community in Kaggalipura on Kanakapura Main Road (NH-948), 10 minutes to Silk Institute Metro. 90 exclusive villa plots ready for immediate registration."
 )}
 <body>
   ${getHeader('madhura')}
@@ -1477,7 +1477,7 @@ const madhuraHtml = `${getHead(
           <span>Kaggalipura, Off Kanakapura Main Road (NH-948), Bengaluru South</span>
         </div>
         <p class="section-subtitle" style="max-width:820px; font-size:1.15rem; line-height:1.8;">
-          Marketed in strategic partnership with <strong>The Purple Palms</strong>, Madhura Lotus is a meticulously crafted 6-acre gated residential plotted enclave featuring only 90 exclusive villa plots. Positioned directly along the high-growth Kanakapura corridor, adjacent to DAV Public School and just 10 minutes from Silk Institute Metro Station, it offers peaceful green living combined with effortless city connectivity.
+          Presented by <strong>Aspire Housing</strong>, Madhura Lotus is a meticulously crafted 6-acre gated residential plotted enclave featuring only 90 exclusive villa plots. Positioned directly along the high-growth Kanakapura corridor, adjacent to DAV Public School and just 10 minutes from Silk Institute Metro Station, it offers peaceful green living combined with effortless city connectivity.
         </p>
 
         <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem;">

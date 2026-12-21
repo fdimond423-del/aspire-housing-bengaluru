@@ -117,7 +117,7 @@ function getAllProjectCardsMarkup() {
                 <div class="project-location">${icons.mapPin}<span>Kaggalipura, Off Kanakapura Road (NH-948), Bengaluru</span></div>
                 <h3 class="project-card-title"><a href="madhura-lotus.html">Madhura Lotus &mdash; 6-Acre BMRDA Gated Villa Plots</a></h3>
                 <p class="project-description">
-                  90 low-density plots curated alongside The Purple Palms right beside DAV Public School &amp; 10 mins from Silk Institute Metro Station. Ready for registration with Electronic A-Khata.
+                  90 low-density plots curated by Aspire Housing right beside DAV Public School &amp; 10 mins from Silk Institute Metro Station. Ready for registration with Electronic A-Khata.
                 </p>
                 <dl class="project-specs-grid">
                   <div class="project-spec-item"><dt class="spec-label">Status</dt><dd class="spec-value" style="color:var(--acc-deep);">Completed</dd></div>
@@ -297,11 +297,11 @@ function getAllProjectCardsMarkup() {
 }
 
 // =========================================================================
-// 1. INDEX.HTML — Cliff House Animated Structure × Purple Palms Content on White
+// 1. INDEX.HTML — Aspire Housing Logo-Themed Animated Experience
 // =========================================================================
 const indexHtml = `${getHead(
   'ASPIRE HOUSING | Built on Trust. Backed by Transparency.',
-  'Aspire Housing & The Purple Palms — White editorial plotted real estate across Bengaluru. Completed: Madhura Lotus, KHB Surya City Phase-4, Nandi Urban City, Habulus Tranquil. Ongoing: Amritha Varshini, AP Township.'
+  'Aspire Housing — Plotted real estate across Bengaluru. Completed: Madhura Lotus, KHB Surya City Phase-4, Nandi Urban City, Habulus Tranquil. Ongoing: Amritha Varshini, AP Township.'
 )}
 <body>
   ${getHeader('home')}
@@ -321,7 +321,7 @@ const indexHtml = `${getHead(
         <!-- Copy A (Top Frame) -->
         <div class="hero-copy hero-copy--a">
           <p class="s fadeup">
-            Aspire Housing &times; The Purple Palms &mdash; Delivering our clients more project clarity, government sanctions, and transparent Bengaluru land investments.
+            Aspire Housing &mdash; Delivering our clients more project clarity, government sanctions, and transparent Bengaluru land investments.
           </p>
           <h1 class="split">
             <span class="l1">Clarity on paper</span>
@@ -355,7 +355,7 @@ const indexHtml = `${getHead(
       </div>
     </section>
 
-    <!-- SECTION 2: PROOF & WHO WE ARE (The Purple Palms Identity on White) -->
+    <!-- SECTION 2: PROOF & WHO WE ARE (Aspire Housing) -->
     <section id="proof">
       <div class="top">
         <h2 class="rv">
@@ -363,7 +363,7 @@ const indexHtml = `${getHead(
           <span class="ln dim"><span>project clarity <span class="acc">&amp; insight.</span></span></span>
         </h2>
         <p class="fadeup">
-          Aspire Housing &amp; The Purple Palms Estate were founded to introduce institutional order to Bengaluru real estate. Every layout carries clean titles, leading bank approvals, and direct BMRDA, STRRPA, or BIAAPA sanctions.
+          Aspire Housing was founded to introduce institutional order to Bengaluru real estate. Every layout carries clean titles, leading bank approvals, and direct BMRDA, STRRPA, or BIAAPA sanctions.
         </p>
       </div>
 
@@ -540,7 +540,7 @@ const indexHtml = `${getHead(
           <span class="ln dim"><span>together <span class="acc">one stage at a time.</span></span></span>
         </h2>
         <p class="fadeup">
-          At Aspire Housing &amp; The Purple Palms, we deliver actionable insights from initial land due diligence through RERA approvals and final plot registration.
+          At Aspire Housing, we deliver actionable insights from initial land due diligence through RERA approvals and final plot registration.
         </p>
       </div>
 
@@ -628,7 +628,7 @@ const indexHtml = `${getHead(
             <div class="testimonial-card" style="height:100%;">
               <div>
                 <h3 style="font-size:1.15rem; font-weight:600; color:var(--ink);">Awesome Experience</h3>
-                <p class="testimonial-quote">&ldquo;The site purchase was smooth with assistance from Aspire Housing &amp; Purple Palms. The project was well explained and the rate was finalized cleanly at the site location.&rdquo;</p>
+                <p class="testimonial-quote">&ldquo;The site purchase was smooth with assistance from Aspire Housing. The project was well explained and the rate was finalized cleanly at the site location.&rdquo;</p>
               </div>
               <div class="testimonial-author">
                 <div class="author-avatar">NR</div>
@@ -729,7 +729,7 @@ const indexHtml = `${getHead(
 // =========================================================================
 const aboutHtml = `${getHead(
   'About Us | ASPIRE HOUSING — Built on Trust. Backed by Transparency.',
-  'Learn how Aspire Housing & The Purple Palms introduce structured discipline, BMRDA/RERA sanctions, and client transparency to Bengaluru real estate.'
+  'Learn how Aspire Housing introduces structured discipline, BMRDA/RERA sanctions, and client transparency to Bengaluru real estate.'
 )}
 <body>
   ${getHeader('about')}
@@ -743,7 +743,7 @@ const aboutHtml = `${getHead(
           <span class="ln"><span>Clarity, Ethics &amp; Order.</span></span>
         </h1>
         <p class="section-subtitle">
-          Aspire Housing &amp; The Purple Palms started with extreme clarity of mind &mdash; to bring order to the fragmented and disorganized real estate sector through a structured, transparent, and customer-first approach.
+          Aspire Housing started with extreme clarity of mind &mdash; to bring order to the fragmented and disorganized real estate sector through a structured, transparent, and customer-first approach.
         </p>
       </div>
     </section>
@@ -754,7 +754,7 @@ const aboutHtml = `${getHead(
           <div class="col-7">
             <h2 style="font-size:2rem; font-weight:500; margin-bottom:1.25rem;">Our Journey &amp; Strategic Alliance</h2>
             <p style="color:var(--ink-secondary); margin-bottom:1.1rem;">
-              The journey commenced with conversations focused on reimagining property acquisition in Bengaluru. Operating in strategic alliance with <a href="https://thepurplepalms.com/" target="_blank" rel="noopener" style="color:var(--acc-deep); text-decoration:underline;">The Purple Palms</a>, our common ethics formed a culture prioritizing uncompromised title verification and regulatory compliance.
+              The journey commenced with a focused mission to reimagine property acquisition in Bengaluru. At Aspire Housing, our core ethics shaped a culture prioritizing uncompromised title verification and regulatory compliance.
             </p>
             <p style="color:var(--ink-secondary); margin-bottom:1.1rem;">
               The roadmap was clear: boost transparency and improve communication between landowners, investors, and homebuyers so every decision is completely informed before commitment.
@@ -869,4 +869,4 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), indexHtml, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'about.html'), aboutHtml, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'projects.html'), projectsHtml, 'utf8');
 
-console.log('Part 1 built cleanly: White background, Inter Tight font, Cliff House kinetic sections, Purple Palms copy, and Completed/Ongoing/Upcoming structure.');
+console.log('Part 1 built cleanly: Aspire Housing brand-only, logo-orange theme, Inter Tight font, kinetic animations, and Completed/Ongoing/Upcoming structure.');

@@ -1,5 +1,5 @@
 /**
- * ASPIRE HOUSING × THE PURPLE PALMS
+ * ASPIRE HOUSING
  * Kinetic Animation Engine: Vertical Bar Reveal, Scrubbed Hero Canvas,
  * Character-Blur Typography, Pinned 3D Perspective Gallery with Glitch Scramble,
  * Clip-Path Photo Wipe Stages, Parallax Band, GSAP Flip Tabs, and WhatsApp Concierge.
@@ -263,7 +263,7 @@ function initCellsLoadReveal() {
     const W = canvas.width;
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#FFF4EE';
     for (let c = 0; c < GC; c++) {
       const p = easeIO((ms - c * STAG) / BAR);
       if (p < 1) {
@@ -570,7 +570,7 @@ function scrambleText(el, finalText, duration = 340) {
         out += c;
       } else {
         const rand = chars[Math.floor(Math.random() * chars.length)];
-        out += `<span style="opacity:.55;text-shadow:${((1 - k) * 2).toFixed(1)}px 0 rgba(192,122,88,.4)">${rand}</span>`;
+        out += `<span style="opacity:.55;text-shadow:${((1 - k) * 2).toFixed(1)}px 0 rgba(253,68,0,.45)">${rand}</span>`;
       }
     }
     el.innerHTML = out;
@@ -1104,7 +1104,7 @@ function showToastNotification(msg) {
   if (!t) {
     t = document.createElement('div');
     t.id = 'aspireToast';
-    t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#1C1917;color:#FFFFFF;border:1px solid #C07A58;box-shadow:0 16px 40px rgba(0,0,0,0.3);padding:14px 22px;border-radius:999px;z-index:100000;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;opacity:0;transition:all 0.35s ease;max-width:92vw;';
+    t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#0A0A0A;color:#FFFFFF;border:1px solid #FD4400;box-shadow:0 16px 40px rgba(253,68,0,0.28);padding:14px 22px;border-radius:999px;z-index:100000;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;opacity:0;transition:all 0.35s ease;max-width:92vw;';
     document.body.appendChild(t);
   }
   t.innerHTML = `<span style="color:#4ADE80;font-weight:700;">✓</span><span>${msg}</span>`;

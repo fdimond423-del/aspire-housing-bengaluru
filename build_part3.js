@@ -244,7 +244,7 @@ const careersHtml = `${getHead(
               <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1.5rem;">
                 Please forward your resume along with a brief message explaining your reasons for wanting to join our team.
               </p>
-              <form onsubmit="event.preventDefault(); alert('Thank you! Your application has been submitted to info@thepurplepalms.com. Our HR team will reach out to you.'); this.reset();">
+              <form onsubmit="event.preventDefault(); alert('Thank you! Your application has been received by Aspire Housing. Our team will reach out to you.'); this.reset();">
                 <div class="form-input-group">
                   <label class="form-label">Full Name *</label>
                   <input type="text" class="form-control" placeholder="Your name" required />
@@ -270,7 +270,7 @@ const careersHtml = `${getHead(
                 <button type="submit" class="btn-primary mag-btn" style="width:100%; padding:14px; border-radius:12px;">Submit Application &rarr;</button>
               </form>
               <div style="margin-top:1.25rem; font-size:0.8rem; color:var(--text-dim); text-align:center;">
-                Or email direct: <a href="mailto:info@thepurplepalms.com" style="color:var(--orange);">info@thepurplepalms.com</a>
+                Connect directly via WhatsApp: <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20I%20would%20like%20to%20apply%20for%20a%20career%20opportunity." target="_blank" rel="noopener" style="color:var(--orange);">+91 99453 80337</a>
               </div>
             </div>
           </div>
@@ -285,8 +285,8 @@ const careersHtml = `${getHead(
 
 // 10. CONTACT.HTML (Contact Us & Corporate Office Directory)
 const contactHtml = `${getHead(
-  "Contact Us & Corporate Office Directory | ASPIRE HOUSING",
-  "Contact Aspire Housing Corporate Office in Jayanagar, Bangalore. Call +91 99453 80337, WhatsApp, or schedule an in-person meeting with our investment team."
+  "Contact Us | ASPIRE HOUSING — Bengaluru Real Estate Advisory",
+  "Contact Aspire Housing in Bengaluru. Call or WhatsApp +91 99453 80337 to schedule a project consultation or guided site visit."
 )}
 <body>
   ${getHeader('contact')}
@@ -300,7 +300,7 @@ const contactHtml = `${getHead(
           Connect With Aspire Housing.
         </h1>
         <p class="section-subtitle" style="max-width:800px;">
-          Our corporate advisory office in Jayanagar welcomes property buyers, institutional developers, and investors for detailed portfolio consultations and on-ground site inspections.
+          Our advisory team in Bengaluru welcomes property buyers, families, and investors for detailed portfolio consultations and guided on-ground site inspections.
         </p>
       </div>
     </section>
@@ -318,32 +318,24 @@ const contactHtml = `${getHead(
               <div style="margin-bottom:1.6rem;">
                 <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Registered Office Address</div>
                 <div style="color:var(--ink-primary); font-size:1.05rem; font-weight:600; line-height:1.6;">
-                  Aspire Housing Corporate HQ<br>
-                  Lakshmi Enclave, #1571, 2nd Floor,<br>
-                  East End Main Road, Jayanagar 9th Block,<br>
-                  Bangalore – 560069, Karnataka, India
+                  Aspire Housing<br>
+                  Bengaluru, Karnataka, India<br>
+                  <span style="font-size:0.88rem; font-weight:400; color:var(--text-muted);">Updated office address &amp; official email will be published shortly.</span>
                 </div>
               </div>
 
               <div style="margin-bottom:1.6rem;">
-                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Direct Telephone & WhatsApp</div>
+                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Direct Telephone &amp; WhatsApp</div>
                 <div style="font-size:1.35rem; font-weight:900;">
                   <a href="tel:+919945380337" style="color:var(--ink-primary); text-decoration:none;">+91 99453 80337</a>
                 </div>
-                <p style="color:var(--text-dim); font-size:0.82rem; margin-top:4px;">Available Monday – Sunday (9:00 AM – 7:30 PM IST)</p>
-              </div>
-
-              <div style="margin-bottom:1.6rem;">
-                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Official Email Desk</div>
-                <div style="font-size:1.05rem; font-weight:600;">
-                  <a href="mailto:info@thepurplepalms.com" style="color:var(--orange); text-decoration:none;">info@thepurplepalms.com</a>
-                </div>
+                <p style="color:var(--text-dim); font-size:0.82rem; margin-top:4px;">Available Monday &ndash; Sunday (9:00 AM &ndash; 7:30 PM IST)</p>
               </div>
 
               <div style="margin-bottom:1.8rem;">
-                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Official Web Portal</div>
+                <div style="font-size:0.75rem; color:var(--orange-bright); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Consultation Desk</div>
                 <div style="font-size:0.95rem; color:var(--text-muted);">
-                  https://thepurplepalms.com/
+                  Submit the form beside this card or tap WhatsApp to receive brochures, sanctioned drawings, and price sheets instantly.
                 </div>
               </div>
 
@@ -421,31 +413,31 @@ const contactHtml = `${getHead(
     <section class="section" style="background:var(--bg-main);">
       <div class="section-container">
         <div class="section-header">
-          <span class="section-tag">Convenient Accessibility</span>
-          <h2 class="section-title js-scroll-split">Visit Our Jayanagar Corporate Office</h2>
-          <p class="section-subtitle">Located conveniently in Lakshmi Enclave, Jayanagar 9th Block with dedicated visitor parking and executive briefing lounge.</p>
+          <span class="section-tag">Guided Site Tours</span>
+          <h2 class="section-title js-scroll-split">Schedule a Private Site Visit Across Bengaluru</h2>
+          <p class="section-subtitle">Guided inspections available across South &amp; North Bengaluru corridors with dedicated developer advisory support.</p>
         </div>
 
         <div class="glass-card" style="padding:0; overflow:hidden; border:1px solid var(--border-medium);">
-          <div style="background:#15120F; color:#FFFFFF; padding:1.8rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div style="background:#0A0A0A; color:#FFFFFF; padding:1.8rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
             <div style="display:flex; align-items:center; gap:10px;">
               <span style="color:var(--orange);">${icons.mapPin}</span>
               <div>
-                <div style="font-size:1.15rem; font-weight:700; color:var(--bg-paper);">Lakshmi Enclave, East End Main Road</div>
-                <div style="font-size:0.85rem; color:rgba(255,255,255,0.75); margin-top:2px;">Jayanagar 9th Block, Bangalore – 560069 | Near Ragigudda Temple & Silk Board Junction</div>
+                <div style="font-size:1.15rem; font-weight:700; color:#FFFFFF;">Aspire Housing &mdash; Bengaluru Advisory Desk</div>
+                <div style="font-size:0.85rem; color:rgba(255,255,255,0.75); margin-top:2px;">Attibele &bull; Kanakapura Rd &bull; Bannerghatta Rd &bull; Electronic City &bull; Devanahalli</div>
               </div>
             </div>
-            <a href="https://maps.google.com/?q=Jayanagar+9th+Block+Bangalore" target="_blank" class="btn-secondary mag-btn" style="font-size:0.85rem;">
-              Open in Google Maps &rarr;
+            <a href="https://maps.google.com/?q=Bengaluru+Karnataka" target="_blank" rel="noopener" class="btn-secondary mag-btn" style="font-size:0.85rem;">
+              Open Bengaluru Map &rarr;
             </a>
           </div>
           <div style="height:350px; background:var(--bg-basalt); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
             <img src="assets/images/hero-plotting-main.jpg" alt="Bangalore Prime Corridor" style="width:100%; height:100%; object-fit:cover; opacity:0.35;" />
-            <div style="position:absolute; background:rgba(22,20,18,0.92); color:var(--bg-paper); backdrop-filter:blur(12px); padding:1.8rem 2.4rem; border-radius:18px; border:1px solid var(--orange-border); text-align:center;">
+            <div style="position:absolute; background:rgba(12,10,9,0.92); color:#FFFFFF; backdrop-filter:blur(12px); padding:1.8rem 2.4rem; border-radius:18px; border:1px solid var(--orange-border); text-align:center;">
               <div style="color:var(--orange-bright); margin-bottom:0.6rem; display:flex; justify-content:center;">${icons.building}</div>
-              <div style="font-size:1.2rem; font-weight:800; color:var(--bg-paper);">ASPIRE HOUSING CORPORATE HQ</div>
-              <div style="font-size:0.85rem; color:var(--orange-bright); margin-top:4px; font-weight:600;">Lakshmi Enclave, Jayanagar 9th Block, Bangalore</div>
-              <div style="font-size:0.82rem; color:rgba(255,255,255,0.78); margin-top:8px;">Direct Line & WhatsApp: +91 99453 80337</div>
+              <div style="font-size:1.2rem; font-weight:800; color:#FFFFFF;">ASPIRE HOUSING</div>
+              <div style="font-size:0.85rem; color:#FD4400; margin-top:4px; font-weight:600;">Bengaluru Plotted Estates &amp; Villa Communities</div>
+              <div style="font-size:0.82rem; color:rgba(255,255,255,0.78); margin-top:8px;">Direct Line &amp; WhatsApp: +91 99453 80337</div>
             </div>
           </div>
         </div>

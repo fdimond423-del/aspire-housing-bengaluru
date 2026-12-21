@@ -1,39 +1,40 @@
 /* ==========================================================================
-   ASPIRE HOUSING × THE PURPLE PALMS
-   Crisp White Editorial + Cliff House Kinetic Animation System (Inter Tight)
+   ASPIRE HOUSING
+   Logo-Matched Editorial Theme (#FD4400 Orange-Red + #0A0A0A Black + #FFF4EE Warm Blush)
    ========================================================================== */
 
 :root {
-  /* Crisp White Palette + Architectural Terracotta & Espresso Ink */
-  --bg-white: #FFFFFF;
-  --bg-soft: #F7F6F4;
+  /* Official Aspire Housing Logo Palette */
+  --logo-orange: #FD4400;
+  --bg-white: #FFF4EE;
+  --bg-soft: #FFE9DE;
   --bg-surface: #FFFFFF;
-  --sand: #F7F6F4;
-  --bar-cover: #FFFFFF;
-  --acc: #C07A58;
-  --acc-deep: #A55F3E;
-  --ink: #1C1917;
-  --ink-secondary: #57534E;
-  --grey: #78716C;
-  --line-muted: #8C8278;
-  --dark: #15120F;
-  --lt: #F2EEE8;
-  --hairline: rgba(28, 25, 23, 0.12);
-  --hairline-strong: rgba(28, 25, 23, 0.24);
-  --shadow-card: 0 26px 70px rgba(21, 18, 15, 0.09);
-  --shadow-card-hover: 0 34px 80px rgba(21, 18, 15, 0.15);
+  --sand: #FFE9DE;
+  --bar-cover: #FFF4EE;
+  --acc: #FD4400;
+  --acc-deep: #C43400;
+  --ink: #0A0A0A;
+  --ink-secondary: #433733;
+  --grey: #6E5951;
+  --line-muted: #936E60;
+  --dark: #0A0A0A;
+  --lt: #FFF4EE;
+  --hairline: rgba(253, 68, 0, 0.16);
+  --hairline-strong: rgba(253, 68, 0, 0.34);
+  --shadow-card: 0 24px 62px rgba(253, 68, 0, 0.08), 0 8px 24px rgba(10, 10, 10, 0.06);
+  --shadow-card-hover: 0 32px 76px rgba(253, 68, 0, 0.16), 0 12px 28px rgba(10, 10, 10, 0.09);
 
-  /* Mathematical Fluid Design Unit from Cliff House */
+  /* Mathematical Fluid Design Unit */
   --u: min(calc(100vw / 1440), calc(100vh / 900));
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Inner-page compatibility aliases */
-  --bg-paper: #FFFFFF;
-  --bg-ivory: #FFFFFF;
-  --bg-stone-alt: #F7F6F4;
-  --bg-basalt: #15120F;
-  --bg-main: #F7F6F4;
+  --bg-paper: #FFF4EE;
+  --bg-ivory: #FFF8F4;
+  --bg-stone-alt: #FFE9DE;
+  --bg-basalt: #0A0A0A;
+  --bg-main: #FFE9DE;
   --ink-primary: var(--ink);
   --ink-muted: var(--grey);
   --text-pure: var(--ink);
@@ -41,12 +42,12 @@
   --text-muted: var(--ink-secondary);
   --text-dim: var(--grey);
   --orange: var(--acc);
-  --orange-bright: var(--acc);
-  --orange-border: rgba(192, 122, 88, 0.38);
+  --orange-bright: var(--acc-deep);
+  --orange-border: rgba(253, 68, 0, 0.36);
   --accent-terracotta: var(--acc);
-  --accent-forest: #1A6B4A;
-  --accent-slate: #2D537B;
-  --accent-gold: #B08D57;
+  --accent-forest: #176A47;
+  --accent-slate: #224C75;
+  --accent-gold: #B06A22;
   --border-subtle: var(--hairline);
   --border-medium: var(--hairline-strong);
   --hairline-light: var(--hairline);
@@ -128,16 +129,16 @@ img {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 246, 241, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(28, 25, 23, 0.14);
+  border: 1px solid rgba(253, 68, 0, 0.22);
   border-radius: 999px;
   padding: 5px 6px 5px 14px;
   color: var(--ink);
   font-size: 13px;
   white-space: nowrap;
-  box-shadow: 0 12px 34px rgba(21, 18, 15, 0.11);
+  box-shadow: 0 12px 34px rgba(253, 68, 0, 0.12), 0 4px 14px rgba(10, 10, 10, 0.06);
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -198,12 +199,12 @@ img {
 
 .pill-link:hover {
   color: #050505;
-  background: rgba(28, 25, 23, 0.05);
+  background: rgba(253, 68, 0, 0.08);
 }
 
 .pill-link.active {
-  color: #D93800;
-  background: rgba(253, 68, 0, 0.08);
+  color: #FFFFFF;
+  background: #FD4400;
   font-weight: 600;
 }
 
@@ -353,7 +354,7 @@ img {
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  background: #FFFFFF;
+  background: #FFF4EE;
   color: var(--ink);
   z-index: 9999;
   padding: 1.4rem 1.5rem 2rem;
@@ -495,7 +496,7 @@ img {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: #FFFFFF;
+  background: #FFF4EE;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -697,13 +698,13 @@ canvas.cells {
   transition: opacity 0.2s ease;
 }
 
-/* Clean White Gradient Scrim so dark typography reads cleanly on left */
+/* Warm Logo-Blush Gradient Scrim so dark typography reads cleanly on left */
 .scrimL {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 3;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 34%, rgba(255, 255, 255, 0.35) 54%, rgba(255, 255, 255, 0) 72%);
+  background: linear-gradient(90deg, rgba(255, 244, 238, 0.96) 0%, rgba(255, 244, 238, 0.9) 34%, rgba(255, 244, 238, 0.36) 54%, rgba(255, 244, 238, 0) 72%);
 }
 
 .scrim {
@@ -715,7 +716,7 @@ canvas.cells {
   height: 64%;
   pointer-events: none;
   z-index: 3;
-  background: linear-gradient(0deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 52%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(0deg, rgba(255, 244, 238, 0.98) 0%, rgba(255, 244, 238, 0.92) 52%, rgba(255, 244, 238, 0) 100%);
 }
 
 /* Right-side Wash Scrim for Copy B handover reveal */
@@ -725,7 +726,7 @@ canvas.cells {
   pointer-events: none;
   z-index: 3;
   opacity: 0;
-  background: linear-gradient(270deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 38%, rgba(255, 255, 255, 0) 64%);
+  background: linear-gradient(270deg, rgba(255, 244, 238, 0.96) 0%, rgba(255, 244, 238, 0.88) 38%, rgba(255, 244, 238, 0) 64%);
   transition: opacity 0.35s ease;
 }
 
@@ -1674,15 +1675,15 @@ canvas.cells {
    6. FULL-WIDTH PARALLAX PHOTO BAND (#band) + STRIP
    ========================================================================== */
 .strip {
-  height: 14px;
-  background: #FFFFFF;
+  height: 10px;
+  background: #FD4400;
 }
 
 #band {
   position: relative;
   height: 92vh;
   overflow: hidden;
-  background: #1D1A18;
+  background: #0A0A0A;
   clip-path: inset(0);
 }
 
@@ -1702,15 +1703,15 @@ canvas.cells {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(16, 13, 10, 0.68), rgba(16, 13, 10, 0.18) 60%),
-    linear-gradient(0deg, rgba(16, 13, 10, 0.72), rgba(16, 13, 10, 0) 55%);
+    linear-gradient(120deg, rgba(253, 68, 0, 0.72) 0%, rgba(16, 10, 8, 0.78) 68%),
+    linear-gradient(0deg, rgba(10, 10, 10, 0.82), rgba(10, 10, 10, 0) 55%);
   z-index: 2;
 }
 
 #band .wash {
   position: absolute;
   inset: 0;
-  background: #FFFFFF;
+  background: #FFF4EE;
   opacity: 0;
   pointer-events: none;
   z-index: 3;
@@ -2117,10 +2118,10 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
 
 .lightbox-canvas img { max-width: 100%; max-height: 78vh; object-fit: contain; }
 
-/* White Footer with Authentic Stacked Aspire Logo */
+/* Logo-Matched Footer with Official Stacked Aspire Housing Logo */
 .site-footer {
-  background: #FFFFFF;
-  border-top: 1px solid var(--hairline);
+  background: #FFEFE6;
+  border-top: 3px solid #FD4400;
   padding: 4.5rem 0 2.5rem;
   color: var(--ink);
 }
@@ -2334,7 +2335,7 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   #process .intro { padding: 4.5rem 6vw 1.5rem; }
   .proc { display: flex; flex-direction: column; padding: 0 6vw 12vh; gap: 0; }
   .pcol { order: -1; position: sticky; top: 68px; z-index: 5; }
-  .pcard { position: relative; top: 0; height: 32vh; box-shadow: 0 -74px 0 24px #FFFFFF, var(--shadow-card); }
+  .pcard { position: relative; top: 0; height: 32vh; box-shadow: 0 -74px 0 24px #FFF4EE, var(--shadow-card); }
   .stage { min-height: auto; padding: 3.5rem 0; }
 
   .monograph-item--flagship .project-card-image-box.project-slider,
