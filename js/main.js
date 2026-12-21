@@ -1122,7 +1122,7 @@ function forwardLeadToWhatsApp(data) {
     '--------------------------------',
     `*Client Name:* ${data.name || 'Interested Buyer'}`,
     `*Phone / WhatsApp:* ${data.phone || 'Provided'}`,
-    `*Email:* ${data.email || 'Not provided'}`,
+    data.email ? `*Email:* ${data.email}` : '',
     `*Project of Interest:* ${data.project || 'Bengaluru Plotted Developments'}`,
     data.message ? `*Requirements:* ${data.message}` : '',
     '--------------------------------',

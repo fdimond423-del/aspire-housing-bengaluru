@@ -381,11 +381,6 @@ const contactHtml = `${getHead(
                 </div>
 
                 <div class="form-input-group">
-                  <label class="form-label">Email Address *</label>
-                  <input type="email" class="form-control" placeholder="your.email@example.com" required />
-                </div>
-
-                <div class="form-input-group">
                   <label class="form-label">Development Project of Interest</label>
                   <select class="form-control" style="background:var(--bg-paper);">
                     <option>Amritha Varshini (Guddahatti Attibele - 23 Acres BMRDA)</option>
@@ -395,11 +390,6 @@ const contactHtml = `${getHead(
                     <option>Habulus Tranquil (Neo Town 2 & 3 BHK - ₹90L+)</option>
                     <option>Institutional Real Estate Advisory & Liaison</option>
                   </select>
-                </div>
-
-                <div class="form-input-group">
-                  <label class="form-label">Specific Questions or Plot Size Requirements</label>
-                  <textarea class="form-control" rows="3" placeholder="Tell us your investment timeline, preferred plot dimensions (30x40, 40x60) or questions..."></textarea>
                 </div>
 
                 <button type="submit" class="btn-primary mag-btn" style="width:100%; padding:14px; font-size:1rem; border-radius:12px;">
