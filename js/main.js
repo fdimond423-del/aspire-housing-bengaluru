@@ -356,7 +356,7 @@ function initHeroSequence() {
   const imgAerial = new Image();
   imgAerial.decoding = 'async';
   imgAerial.onload = () => { if (imgAerial.decode) imgAerial.decode().catch(() => {}); };
-  imgAerial.src = 'assets/images/purple/suryacity-1.webp';
+  imgAerial.src = 'assets/images/user-plot-aerial-fields.webp';
 
   function sizeCanvas() {
     canvas.width = window.innerWidth;

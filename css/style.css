@@ -1701,10 +1701,14 @@ canvas.cells {
   right: 0;
   top: -5vh;
   height: 110vh;
-  background-image: url('../assets/images/purple/suryacity-1.webp');
+  background-image: url('../assets/images/plot-aerial-master.webp');
   background-size: cover;
   background-position: 62% 50%;
   will-change: transform;
+}
+
+body.page-projects #band .img {
+  background-image: url('../assets/images/purple/suryacity-1.webp');
 }
 
 #band .shade {
@@ -2358,4 +2362,399 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   .footer-top { grid-template-columns: 1fr; }
   .concierge-btn--wa .concierge-label { display: none; }
   .concierge-btn--wa { width: 46px; padding: 0; }
+}
+
+/* ==========================================================================
+   13. SIMPLE & ATTRACTIVE PURPLEPALMS-INSPIRED HOME PAGE (.pp-*)
+   ========================================================================== */
+.pp-hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 130px 6vw 4rem;
+  overflow: hidden;
+  background: #14100E;
+  color: #FFFFFF;
+}
+
+.pp-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.pp-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.02);
+}
+
+.pp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(14, 10, 8, 0.86) 0%, rgba(14, 10, 8, 0.62) 55%, rgba(14, 10, 8, 0.25) 100%),
+    linear-gradient(0deg, rgba(14, 10, 8, 0.92) 0%, rgba(14, 10, 8, 0.2) 50%, rgba(14, 10, 8, 0.45) 100%);
+}
+
+.pp-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFE9DE;
+  margin-bottom: 1.25rem;
+}
+
+.pp-hero-title {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  max-width: 780px;
+  color: #FFFFFF;
+  margin-bottom: 1.15rem;
+}
+
+.pp-hero-title .acc {
+  color: #FF7847;
+}
+
+.pp-hero-sub {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.65;
+  color: rgba(255, 244, 238, 0.86);
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.pp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 3rem;
+}
+
+.pp-hero-ctas .btn-outline {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.pp-hero-ctas .btn-outline:hover {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: #FFFFFF;
+}
+
+.pp-trust-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.pp-trust-item b {
+  display: block;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.pp-trust-item span {
+  display: block;
+  font-size: 12.5px;
+  color: rgba(255, 244, 238, 0.74);
+  margin-top: 2px;
+}
+
+/* About Intro Section */
+.pp-about {
+  padding: 5.5rem 6vw;
+  background: var(--bg-white);
+}
+
+.pp-about-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.pp-about-media {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-soft);
+}
+
+.pp-about-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp-about-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 12px 30px rgba(10, 10, 10, 0.12);
+}
+
+.pp-about-badge b {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.pp-about-badge span {
+  font-size: 12px;
+  color: var(--grey);
+}
+
+/* Featured Projects Grid */
+.pp-projects {
+  padding: 5.5rem 6vw;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pp-section-head {
+  max-width: 1240px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.pp-projects-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.pp-card {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.pp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--hairline-strong);
+}
+
+.pp-card-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.pp-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease);
+}
+
+.pp-card:hover .pp-card-img img {
+  transform: scale(1.04);
+}
+
+.pp-card-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(10, 10, 10, 0.12);
+}
+
+.pp-card-status--completed {
+  color: var(--acc-deep);
+}
+
+.pp-card-status--ongoing {
+  color: var(--accent-forest);
+}
+
+.pp-card-body {
+  padding: 1.4rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pp-card-loc {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--grey);
+  margin-bottom: 0.4rem;
+}
+
+.pp-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+
+.pp-card-desc {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.pp-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+}
+
+.pp-card-price {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pp-card-link {
+  font-weight: 600;
+  color: var(--acc-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pp-card-link:hover {
+  color: var(--acc);
+}
+
+/* Services Grid */
+.pp-services {
+  padding: 5.5rem 6vw;
+  background: var(--bg-white);
+}
+
+.pp-services-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.pp-service-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 1.65rem 1.5rem;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.pp-service-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.pp-service-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--acc-deep);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.pp-service-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+  line-height: 1.3;
+}
+
+.pp-service-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Testimonials */
+.pp-testimonials {
+  padding: 5.5rem 6vw;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 1024px) {
+  .pp-about-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .pp-projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .pp-hero { min-height: 82vh; padding: 112px 5vw 3rem; }
+  .pp-trust-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+  .pp-projects-grid,
+  .pp-services-grid { grid-template-columns: 1fr; }
 }
