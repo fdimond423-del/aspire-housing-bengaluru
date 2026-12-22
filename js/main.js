@@ -26,7 +26,6 @@ window.addEventListener('beforeunload', () => {
 document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('hero')) window.scrollTo(0, 0);
 
-  initMotionToggle();
   initMobileMenu();
   initRevealObserver();
   initPropertyFilter();
@@ -35,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEmiCalculator();
   initModalScheduler();
   initPlanLightbox();
+  initHomeExperienceEnhancements();
 
   // Initialize Lenis & Cliff House Single RAF Loop across ALL Pages
   initSmoothScroll();
@@ -50,35 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. MOTION TOGGLE & SMOOTH SCROLL (LENIS 1.1.13)
+   1. SMOOTH SCROLL (LENIS 1.1.13)
    ========================================================================== */
-function initMotionToggle() {
-  const btn = document.getElementById('motionToggleBtn');
-  function sync() {
-    if (!btn) return;
-    const on = !isMotionOff();
-    btn.textContent = on ? 'Animations: On' : 'Animations: Off';
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  sync();
-  if (btn) {
-    btn.addEventListener('click', () => {
-      const next = isMotionOff() ? 'on' : 'off';
-      document.documentElement.dataset.motion = next;
-      try { localStorage.setItem('aspire:motion', next); } catch (e) {}
-      sync();
-      if (next === 'off') {
-        if (lenis) { lenis.destroy(); lenis = null; }
-        document.querySelectorAll('.ch, .fadeup, .rv').forEach(el => el.classList.add('in'));
-        const cv = document.getElementById('cells');
-        if (cv) cv.style.display = 'none';
-      } else {
-        initSmoothScroll();
-      }
-    });
-  }
-}
-
 function initSmoothScroll() {
   if (isMotionOff() || typeof Lenis === 'undefined' || lenis) return;
   lenis = new Lenis({
@@ -147,7 +120,7 @@ function splitElementChars(el) {
 }
 
 function getInnerHeroScope() {
-  if (document.getElementById('hero')) return null;
+  if (document.getElementById('hero') || document.querySelector('.pp-hero')) return null;
   const h1 = document.querySelector('main section h1');
   if (!h1) return null;
   return h1.closest('section') || h1.parentElement;
@@ -198,22 +171,28 @@ function charsIn(block, on) {
   if (lines.length) {
     lines.forEach((line, li) => {
       line.querySelectorAll('.ch').forEach((ch, ci) => {
-        const t = setTimeout(() => ch.classList.add('in'), li * 30 + ci * 8);
+        const t = setTimeout(() => ch.classList.add('in'), li * 20 + ci * 5);
         list.push(t);
       });
     });
   } else {
-    const stepMs = chs.length > 35 ? 7 : 10;
+    const stepMs = chs.length > 35 ? 4 : 6;
     chs.forEach((ch, ci) => {
-      const t = setTimeout(() => ch.classList.add('in'), Math.min(ci * stepMs, 420));
+      const t = setTimeout(() => ch.classList.add('in'), Math.min(ci * stepMs, 260));
       list.push(t);
     });
   }
 
   fadeups.forEach((f, k) => {
-    const t = setTimeout(() => f.classList.add('in'), 110 + k * 85);
+    const t = setTimeout(() => f.classList.add('in'), 80 + k * 60);
     list.push(t);
   });
+
+  // Safety sweep guarantees no hero text remains blurred
+  list.push(setTimeout(() => {
+    chs.forEach((c) => c.classList.add('in'));
+    fadeups.forEach((f) => f.classList.add('in'));
+  }, 420));
 
   blockTimers.set(block, list);
 }
@@ -548,11 +527,22 @@ function initRevealObserver() {
         obs.unobserve(el);
       });
     },
-    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    { threshold: 0, rootMargin: '220px 0px 280px 0px' }
   );
 
+  function revealVisible() {
+    const limit = window.innerHeight * 1.15;
+    pending.forEach((el) => {
+      if (el.getBoundingClientRect().top < limit) {
+        el.classList.add('in');
+        pending.delete(el);
+        obs.unobserve(el);
+      }
+    });
+  }
+
   targets.forEach((el) => {
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add('in');
+    if (el.getBoundingClientRect().top < window.innerHeight * 1.1) el.classList.add('in');
     else {
       pending.add(el);
       obs.observe(el);
@@ -565,19 +555,24 @@ function initRevealObserver() {
       if (tickPending || pending.size === 0) return;
       tickPending = true;
       requestAnimationFrame(() => {
-        const limit = window.innerHeight * 0.94;
-        pending.forEach((el) => {
-          if (el.getBoundingClientRect().top < limit) {
-            el.classList.add('in');
-            pending.delete(el);
-            obs.unobserve(el);
-          }
-        });
+        revealVisible();
         tickPending = false;
         if (pending.size === 0) window.removeEventListener('scroll', onScrollCheck);
       });
     }
     window.addEventListener('scroll', onScrollCheck, { passive: true });
+    window.addEventListener('hashchange', revealVisible, { passive: true });
+    if (lenis && typeof lenis.on === 'function') {
+      lenis.on('scroll', onScrollCheck);
+    }
+    // Fallback safety: reveal any elements still unseen after 1.1s so sections never stay blank
+    setTimeout(() => {
+      targets.forEach((el) => {
+        el.classList.add('in');
+        pending.delete(el);
+        obs.unobserve(el);
+      });
+    }, 1100);
   }
 }
 
@@ -959,20 +954,34 @@ function startMainRafLoop() {
 function initPropertyFilter() {
   const btns = document.querySelectorAll('.filter-tab-btn');
   const cards = document.querySelectorAll('[data-category]');
+  const ppGrid = document.querySelector('.pp-projects-grid');
   if (!btns.length || !cards.length) return;
+
+  function syncGridLayout(visibleCount, filterKey) {
+    if (!ppGrid) return;
+    ppGrid.classList.remove('is-all', 'is-four', 'is-single');
+    if (filterKey === 'all' && visibleCount === 5) ppGrid.classList.add('is-all');
+    else if (visibleCount === 1) ppGrid.classList.add('is-single');
+    else if (visibleCount === 4 || visibleCount === 2) ppGrid.classList.add('is-four');
+  }
 
   function applyFilter(filterKey, animate = true) {
     btns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-filter') === filterKey));
     const useFlip = animate && !isMotionOff() && typeof Flip !== 'undefined';
     const state = useFlip ? Flip.getState(cards) : null;
 
+    let visibleCount = 0;
     cards.forEach((c) => {
       const cat = c.getAttribute('data-category') || '';
-      c.style.display = filterKey === 'all' || cat.includes(filterKey) ? '' : 'none';
+      const show = filterKey === 'all' || cat.includes(filterKey);
+      c.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
     });
 
+    syncGridLayout(visibleCount, filterKey);
+
     if (useFlip && state) {
-      Flip.from(state, { duration: 0.5, ease: 'power3.out', stagger: 0.03 });
+      Flip.from(state, { duration: 0.45, ease: 'power3.out', stagger: 0.03 });
     }
   }
 
@@ -1198,9 +1207,10 @@ function initEmiCalculator() {
   calc();
 }
 
-const WHATSAPP_DIRECT_PHONE = '919945380337';
+const LEAD_TARGET_EMAIL = 'vijay.ka11@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${LEAD_TARGET_EMAIL}`;
 
-function showToastNotification(msg) {
+function showToastNotification(msg, duration = 4500) {
   let t = document.getElementById('aspireToast');
   if (!t) {
     t = document.createElement('div');
@@ -1211,28 +1221,80 @@ function showToastNotification(msg) {
   t.innerHTML = `<span style="color:#4ADE80;font-weight:700;">✓</span><span>${msg}</span>`;
   t.style.opacity = '1';
   t.style.transform = 'translateX(-50%) translateY(0)';
-  setTimeout(() => {
+  clearTimeout(t._hideTimer);
+  t._hideTimer = setTimeout(() => {
     t.style.opacity = '0';
     t.style.transform = 'translateX(-50%) translateY(90px)';
-  }, 4200);
+  }, duration);
 }
 
-function forwardLeadToWhatsApp(data) {
-  const lines = [
-    '*New Quote & Property Inquiry | Aspire Housing*',
-    '--------------------------------',
-    `*Client Name:* ${data.name || 'Interested Buyer'}`,
-    `*Phone / WhatsApp:* ${data.phone || 'Provided'}`,
-    data.email ? `*Email:* ${data.email}` : '',
-    `*Project of Interest:* ${data.project || 'Bengaluru Plotted Developments'}`,
-    data.message ? `*Requirements:* ${data.message}` : '',
-    '--------------------------------',
-    'Please share the master layout plan, price sheet and confirm site visit.'
-  ].filter(Boolean);
+async function submitLeadToEmail(formEl, data, onSuccess) {
+  const submitBtn = formEl ? formEl.querySelector('button[type="submit"]') : null;
+  const origHtml = submitBtn ? submitBtn.innerHTML : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending Inquiry...';
+  }
 
-  const waUrl = `https://wa.me/${WHATSAPP_DIRECT_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
-  showToastNotification('Forwarding details to WhatsApp (+91 99453 80337)...');
-  setTimeout(() => window.open(waUrl, '_blank', 'noopener'), 450);
+  const pageName = window.location.pathname.split('/').pop() || 'index.html';
+  const subject = `New Lead: ${data.project || 'Aspire Housing'} — ${data.name || 'Inquiry'}`;
+  const payload = {
+    'Client Name': data.name || 'Interested Buyer',
+    'Project / Role': data.project || 'Bengaluru Plotted Developments',
+    'Source Page': pageName,
+    _subject: subject,
+    _template: 'table'
+  };
+  if (data.phone) payload['Phone / WhatsApp'] = data.phone;
+  if (data.email) {
+    payload.email = data.email;
+    payload['Client Email'] = data.email;
+  }
+  if (data.message) payload['Message / Note'] = data.message;
+
+  try {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    const result = await res.json().catch(() => ({}));
+
+    if (res.ok && (result.success === 'true' || result.success === true)) {
+      showToastNotification(`Thank you! Your inquiry has been sent to ${LEAD_TARGET_EMAIL}.`);
+      if (typeof onSuccess === 'function') onSuccess();
+      return;
+    }
+
+    if (result.message && /activat/i.test(result.message)) {
+      showToastNotification(`One-time activation email sent to ${LEAD_TARGET_EMAIL}. Please click Activate in your inbox once.`, 6500);
+      if (typeof onSuccess === 'function') onSuccess();
+      return;
+    }
+
+    throw new Error(result.message || 'Email delivery failed');
+  } catch (err) {
+    const bodyLines = [
+      `Client Name: ${data.name || 'Interested Buyer'}`,
+      data.phone ? `Phone / WhatsApp: ${data.phone}` : '',
+      data.email ? `Email: ${data.email}` : '',
+      `Project / Role: ${data.project || 'Bengaluru Plotted Developments'}`,
+      data.message ? `Message: ${data.message}` : '',
+      `Source Page: ${pageName}`
+    ].filter(Boolean).join('\n');
+
+    showToastNotification(`Opening email client to send inquiry to ${LEAD_TARGET_EMAIL}...`);
+    window.location.href = `mailto:${LEAD_TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+    if (typeof onSuccess === 'function') onSuccess();
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = origHtml;
+    }
+  }
 }
 
 function initModalScheduler() {
@@ -1284,14 +1346,15 @@ function initModalScheduler() {
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      forwardLeadToWhatsApp({
+      submitLeadToEmail(form, {
         project: projField ? projField.value : 'General Inquiry',
         name: form.querySelector('#visitNameInput, input[type="text"]')?.value || '',
         email: form.querySelector('#visitEmailInput, input[type="email"]')?.value || '',
         phone: form.querySelector('#visitPhoneInput, input[type="tel"]')?.value || '',
         message: form.querySelector('textarea')?.value || ''
+      }, () => {
+        setTimeout(() => { close(); form.reset(); }, 400);
       });
-      setTimeout(() => { close(); form.reset(); }, 600);
     });
   }
 
@@ -1299,14 +1362,15 @@ function initModalScheduler() {
     f.removeAttribute('onsubmit');
     f.addEventListener('submit', (e) => {
       e.preventDefault();
-      forwardLeadToWhatsApp({
+      submitLeadToEmail(f, {
         name: f.querySelector('input[type="text"]')?.value || 'Interested Buyer',
         phone: f.querySelector('input[type="tel"]')?.value || '',
         email: f.querySelector('input[type="email"]')?.value || '',
         project: f.querySelector('select')?.value || document.title.split('|')[0].trim(),
         message: f.querySelector('textarea')?.value || ''
+      }, () => {
+        setTimeout(() => f.reset(), 400);
       });
-      setTimeout(() => f.reset(), 650);
     });
   });
 }
@@ -1349,4 +1413,63 @@ function initPlanLightbox() {
   if (closeBtn) closeBtn.addEventListener('click', close);
   modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
   modal.addEventListener('close', () => { img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; document.documentElement.classList.remove('has-dialog'); });
+}
+
+/* ==========================================================================
+   HOME PAGE SCROLL PROGRESS & STAGGERED REVEAL (DESKTOP + MOBILE)
+   ========================================================================== */
+function initHomeExperienceEnhancements() {
+  const progressBar = document.getElementById('ppScrollProgress');
+  if (progressBar) {
+    let ticking = false;
+    function updateProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(100, (scrollTop / docHeight) * 100));
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    }, { passive: true });
+    updateProgress();
+  }
+
+  const revealEls = document.querySelectorAll('.pp-about-media, .pp-card, .pp-service-card, .pp-testimonials .testimonial-card');
+  if (!revealEls.length) return;
+
+  if (isMotionOff() || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  revealEls.forEach((el, idx) => {
+    el.classList.add('pp-reveal');
+    el.style.transitionDelay = `${(idx % 3) * 0.06}s`;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '120px 0px 140px 0px' });
+
+  revealEls.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight * 1.05) {
+      el.classList.add('is-visible');
+    } else {
+      observer.observe(el);
+    }
+  });
+
+  // Safety sweep so fast scrolls on mobile never leave any card hidden
+  setTimeout(() => {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }, 1200);
 }

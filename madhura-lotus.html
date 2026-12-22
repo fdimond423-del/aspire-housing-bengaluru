@@ -15,9 +15,8 @@
     if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     (function () {
       try {
-        var saved = localStorage.getItem('aspire:motion');
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.documentElement.dataset.motion = saved ? saved : (reduced ? 'off' : 'on');
+        document.documentElement.dataset.motion = reduced ? 'off' : 'on';
       } catch (e) {
         document.documentElement.dataset.motion = 'on';
       }
@@ -174,9 +173,9 @@
   </div>
   
 
-  <main style="padding-top:100px;">
+  <main style="padding-top:82px;">
     <!-- Project Hero Banner -->
-    <section class="section" style="padding-bottom:3rem; border-bottom:1px solid var(--border-subtle); position:relative; overflow:hidden;">
+    <section class="section" style="padding-bottom:1.75rem; border-bottom:1px solid var(--border-subtle); position:relative; overflow:hidden;">
       <div style="position:absolute; inset:0; opacity:0.18; pointer-events:none;">
         <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Background" style="width:100%; height:100%; object-fit:cover;"  loading="lazy" decoding="async"/>
       </div>
@@ -214,7 +213,7 @@
     </section>
 
     <!-- Key Metrics Stats Row -->
-    <section class="section" style="padding:3.5rem 0; background:var(--bg-main); border-bottom:1px solid var(--border-subtle);">
+    <section class="section" style="padding:1.75rem 0; background:var(--bg-main); border-bottom:1px solid var(--border-subtle);">
       <div class="section-container">
         <div class="hero-stats-row" style="margin-top:0;">
           <div class="hero-stat-item">
@@ -588,7 +587,6 @@
       <div class="footer-bottom">
         <div>&copy; 2026 ASPIRE HOUSING. All Rights Reserved.</div>
         <div class="footer-util-row">
-          <button type="button" class="footer-motion-btn" id="motionToggleBtn" aria-pressed="true">Animations: On</button>
           <a href="contact.html" class="footer-link">RERA &amp; Sanctions</a>
           <a href="projects.html" class="footer-link">Site Map</a>
         </div>
@@ -618,13 +616,13 @@
       <div class="dialog-header">
         <span class="eyebrow">Direct Developer Access</span>
         <h3 id="visitModalTitle" class="dialog-title">Request a Quote &amp; Site Inspection</h3>
-        <p class="dialog-subtitle">Submit your preferences below—your inquiry is forwarded automatically to our senior advisor on WhatsApp (+91 99453 80337).</p>
+        <p class="dialog-subtitle">Submit your preferences below—your inquiry is sent directly to our senior advisor (vijay.ka11@gmail.com).</p>
       </div>
 
       <form id="modalVisitForm">
         <div class="form-input-group">
           <label class="form-label" for="modalProjectField">Select Project Category &amp; Estate</label>
-          <select id="modalProjectField" class="form-control">
+          <select id="modalProjectField" name="project" class="form-control">
             <optgroup label="Ongoing Projects">
               <option value="Amritha Varshini (Ongoing • 23-Acre BMRDA)">Amritha Varshini (Ongoing &bull; 23 Acres BMRDA &bull; Attibele)</option>
             </optgroup>
@@ -643,15 +641,15 @@
         <div class="form-row-2">
           <div class="form-input-group">
             <label class="form-label" for="visitNameInput">Full Name *</label>
-            <input id="visitNameInput" type="text" class="form-control" placeholder="e.g. Rajesh Kumar" required />
+            <input id="visitNameInput" name="name" type="text" class="form-control" placeholder="e.g. Rajesh Kumar" required />
           </div>
           <div class="form-input-group">
             <label class="form-label" for="visitPhoneInput">Mobile (WhatsApp) *</label>
-            <input id="visitPhoneInput" type="tel" class="form-control" placeholder="+91 98765 43210" required />
+            <input id="visitPhoneInput" name="phone" type="tel" class="form-control" placeholder="+91 98765 43210" required />
           </div>
         </div>
         <button type="submit" class="btn-dark" style="width:100%; justify-content:center; padding:14px;">
-          <span>Send Quote Request to WhatsApp (+91 99453 80337) &rarr;</span>
+          <span>Send Quote Request &rarr;</span>
         </button>
       </form>
     </div>

@@ -6,7 +6,7 @@
   <title>ASPIRE HOUSING | Built on Trust. Backed by Transparency.</title>
   <meta name="description" content="Aspire Housing — Plotted real estate across Bengaluru. Completed: Madhura Lotus, KHB Surya City Phase-4, Nandi Urban City, Habulus Tranquil. Ongoing: Amritha Varshini.">
   <meta name="theme-color" content="#FFF4EE">
-  <link rel="preload" as="image" href="assets/images/purple/mainbanner.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/hero-home-bg.jpg" fetchpriority="high">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
@@ -16,9 +16,8 @@
     if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     (function () {
       try {
-        var saved = localStorage.getItem('aspire:motion');
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.documentElement.dataset.motion = saved ? saved : (reduced ? 'off' : 'on');
+        document.documentElement.dataset.motion = reduced ? 'off' : 'on';
       } catch (e) {
         document.documentElement.dataset.motion = 'on';
       }
@@ -176,10 +175,13 @@
   
 
   <main>
+    <!-- Scroll Reading Progress Hairline -->
+    <div class="pp-scroll-progress" id="ppScrollProgress" aria-hidden="true"></div>
+
     <!-- SECTION 1: CLEAN EDITORIAL HERO (Purplepalms-inspired) -->
     <section class="pp-hero">
       <div class="pp-hero-media">
-        <img src="assets/images/purple/mainbanner.jpg" alt="Aspire Housing Bengaluru Plotted Developments" fetchpriority="high" decoding="async" />
+        <img src="assets/images/hero-home-bg.jpg" alt="Aspire Housing Real Estate Growth & Home Investment" fetchpriority="high" />
       </div>
       <div class="pp-hero-scrim" aria-hidden="true"></div>
 
@@ -207,39 +209,56 @@
           </div>
           <div class="pp-trust-item">
             <b>100% Clear</b>
-            <span>BMRDA &bull; STRRPA &bull; BIAAPA</span>
+            <span>BMRDA &bull; STRRPA</span>
           </div>
           <div class="pp-trust-item">
-            <b>Electronic A-Khata</b>
-            <span>Leading bank loan approved</span>
+            <b>E-Khata Ready</b>
+            <span>Bank loan approved</span>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- SLIM VERIFIED AUTHORITIES BAR -->
+    <div class="pp-auth-bar" aria-label="Verified Approvals">
+      <div class="pp-auth-inner">
+        <span class="pp-auth-label">Verified Sanctions</span>
+        <div class="pp-auth-pills">
+          <span class="pp-auth-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>BMRDA Approved</span>
+          <span class="pp-auth-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>KHB &amp; STRRPA</span>
+          <span class="pp-auth-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>BIAAPA Approved</span>
+          <span class="pp-auth-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Karnataka RERA</span>
+          <span class="pp-auth-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>SBI / HDFC Ready</span>
+        </div>
+      </div>
+    </div>
 
     <!-- SECTION 2: WHO WE ARE -->
     <section class="pp-about" id="who-we-are">
       <div class="pp-about-grid">
         <div>
           <span class="section-tag">Who We Are</span>
-          <h2 class="section-title rv">
-            <span class="ln"><span>Delivering our clients more</span></span>
-            <span class="ln"><span>project clarity &amp; greater insight.</span></span>
-          </h2>
-          <p style="color:var(--ink-secondary); font-size:1.02rem; line-height:1.72; margin:1.25rem 0 1rem;">
+          <h2 class="section-title">Delivering our clients more project clarity &amp; greater insight.</h2>
+          <p style="color:var(--ink-secondary); font-size:1rem; line-height:1.7; margin:1rem 0 0.85rem;">
             Aspire Housing was founded to introduce institutional order and transparency to Bengaluru real estate. Every layout we curate carries vetted mother deeds, leading bank approvals, and direct BMRDA, STRRPA, or BIAAPA sanctions.
           </p>
-          <p style="color:var(--ink-secondary); font-size:1.02rem; line-height:1.72; margin-bottom:1.75rem;">
+          <p style="color:var(--ink-secondary); font-size:1rem; line-height:1.7; margin-bottom:1.15rem;">
             From boutique BMRDA villa enclaves on Kanakapura Road to mega townships and Electronic City communities, we stand behind every square foot from site visit to Electronic A-Khata registration.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <ul class="pp-about-checklist">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>30-Year Legal Title Scrutiny</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Direct Statutory Sanctions</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ready Paved Roads &amp; Water</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Instant E-Khata Registration</li>
+          </ul>
+          <div class="pp-about-ctas">
             <a href="about.html" class="btn-dark">About Aspire Housing &rarr;</a>
             <a href="contact.html" class="btn-outline">Speak with an Advisor</a>
           </div>
         </div>
 
-        <div class="pp-about-media fadeup">
-          <img src="assets/images/purple/aboutus1-scaled-1.jpg" alt="Aspire Housing Bengaluru Estates" loading="lazy" decoding="async" />
+        <div class="pp-about-media">
+          <img src="assets/images/purple/aboutus1-scaled-1.jpg" alt="Aspire Housing Bengaluru Estates" />
           <div class="pp-about-badge">
             <b>100% Clear Titles &bull; Zero Lease Period</b>
             <span>Direct Developer &amp; Statutory Liaison</span>
@@ -253,28 +272,26 @@
       <div class="pp-section-head">
         <div>
           <span class="section-tag">Our Projects</span>
-          <h2 class="section-title rv">
-            <span class="ln"><span>Featured Bengaluru</span></span>
-            <span class="ln"><span>Developments.</span></span>
-          </h2>
+          <h2 class="section-title">Featured Bengaluru Developments.</h2>
         </div>
 
-        <div class="segment-tabs-bar" role="tablist" aria-label="Filter Featured Projects" style="margin-top:0;">
+        <div class="segment-tabs-bar" role="tablist" aria-label="Filter Featured Projects" style="margin-top:0; padding-bottom:0; border-bottom:none;">
           <button type="button" class="filter-tab-btn active" data-filter="all">All (05)</button>
           <button type="button" class="filter-tab-btn" data-filter="completed">Completed (04)</button>
           <button type="button" class="filter-tab-btn" data-filter="ongoing">Ongoing (01)</button>
         </div>
       </div>
 
-      <div class="pp-projects-grid">
+      <div class="pp-projects-grid is-all">
         <!-- 1. AMRITHA VARSHINI (ONGOING) -->
-        <article class="pp-card" data-category="ongoing">
+        <article class="pp-card pp-card--highlight" data-category="ongoing">
           <div class="pp-card-img">
-            <img src="assets/images/amritha-hero-render.webp" alt="Amritha Varshini 23-Acre BMRDA Plotted Township" loading="lazy" decoding="async" />
-            <span class="pp-card-status pp-card-status--ongoing">Ongoing</span>
+            <img src="assets/images/amritha-hero-render.webp" alt="Amritha Varshini 23-Acre BMRDA Plotted Township" />
+            <span class="pp-card-status pp-card-status--ongoing">Ongoing Flagship</span>
+            <span class="pp-card-badge-right">23 Acres &bull; 336 Plots</span>
           </div>
           <div class="pp-card-body">
-            <div class="pp-card-loc">Guddahatti &ndash; Attibele, Bengaluru</div>
+            <div class="pp-card-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg><span>Guddahatti &ndash; Attibele, Bengaluru</span></div>
             <h3 class="pp-card-title"><a href="amritha-varshini.html">Amritha Varshini</a></h3>
             <p class="pp-card-desc">
               23-acre BMRDA-approved plotted &amp; villa township beside KHB Suryacity Phase-3 with 336 sites, 100 ft spine road &amp; 6 themed parks.
@@ -286,14 +303,15 @@
           </div>
         </article>
 
-        <!-- 3. KHB SURYA CITY PHASE 4 (COMPLETED) -->
-        <article class="pp-card" data-category="completed">
+        <!-- 2. KHB SURYA CITY PHASE 4 (COMPLETED) -->
+        <article class="pp-card pp-card--highlight" data-category="completed">
           <div class="pp-card-img">
-            <img src="assets/images/purple/suryacity-1.webp" alt="KHB Surya City Phase 4 Bannerghatta Road" loading="lazy" decoding="async" />
+            <img src="assets/images/purple/suryacity-1.webp" alt="KHB Surya City Phase 4 Bannerghatta Road" />
             <span class="pp-card-status pp-card-status--completed">Completed</span>
+            <span class="pp-card-badge-right">2,400 Acres &bull; KHB</span>
           </div>
           <div class="pp-card-body">
-            <div class="pp-card-loc">Jigani, Bannerghatta Road</div>
+            <div class="pp-card-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg><span>Jigani, Bannerghatta Road</span></div>
             <h3 class="pp-card-title"><a href="khb-suryacity.html">KHB Surya City Phase&ndash;4</a></h3>
             <p class="pp-card-desc">
               2,400-acre Karnataka Housing Board mega township with STRRPA approval, Cauvery water, 60-acre sports club &amp; Electronic A-Khata.
@@ -305,14 +323,15 @@
           </div>
         </article>
 
-        <!-- 4. NANDI URBAN CITY (COMPLETED) -->
+        <!-- 3. NANDI URBAN CITY (COMPLETED) -->
         <article class="pp-card" data-category="completed">
           <div class="pp-card-img">
-            <img src="assets/images/purple/nandi-urban-banner.webp" alt="Nandi Urban City Devanahalli" loading="lazy" decoding="async" />
+            <img src="assets/images/purple/nandi-urban-banner.webp" alt="Nandi Urban City Devanahalli" />
             <span class="pp-card-status pp-card-status--completed">Completed</span>
+            <span class="pp-card-badge-right">12 Acres &bull; 147 Plots</span>
           </div>
           <div class="pp-card-body">
-            <div class="pp-card-loc">Devanahalli, North Bengaluru</div>
+            <div class="pp-card-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg><span>Devanahalli, North Bengaluru</span></div>
             <h3 class="pp-card-title"><a href="nandi-urban-city.html">Nandi Urban City</a></h3>
             <p class="pp-card-desc">
               Serene 12-acre BIAAPA-approved gated community 10 minutes from Kempegowda International Airport with 147 villa plots &amp; 7 parks.
@@ -324,14 +343,15 @@
           </div>
         </article>
 
-        <!-- 5. MADHURA LOTUS (COMPLETED) -->
+        <!-- 4. MADHURA LOTUS (COMPLETED) -->
         <article class="pp-card" data-category="completed">
           <div class="pp-card-img">
-            <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Kanakapura Road Villa Plots" loading="lazy" decoding="async" />
+            <img src="assets/images/user-plot-pin-land.webp" alt="Madhura Lotus Kanakapura Road Villa Plots" />
             <span class="pp-card-status pp-card-status--completed">Completed</span>
+            <span class="pp-card-badge-right">6 Acres &bull; 90 Plots</span>
           </div>
           <div class="pp-card-body">
-            <div class="pp-card-loc">Kaggalipura, Kanakapura Road</div>
+            <div class="pp-card-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg><span>Kaggalipura, Kanakapura Road</span></div>
             <h3 class="pp-card-title"><a href="madhura-lotus.html">Madhura Lotus</a></h3>
             <p class="pp-card-desc">
               6-acre BMRDA-sanctioned enclave with 90 ready-to-register villa plots beside DAV Public School &amp; 10 mins from Silk Institute Metro.
@@ -343,14 +363,15 @@
           </div>
         </article>
 
-        <!-- 6. HABULUS TRANQUIL (COMPLETED) -->
+        <!-- 5. HABULUS TRANQUIL (COMPLETED) -->
         <article class="pp-card" data-category="completed">
           <div class="pp-card-img">
-            <img src="assets/images/purple/habulus-carasoul-1.webp" alt="Habulus Tranquil Neo Town Electronic City" loading="lazy" decoding="async" />
+            <img src="assets/images/purple/habulus-carasoul-1.webp" alt="Habulus Tranquil Neo Town Electronic City" />
             <span class="pp-card-status pp-card-status--completed">Completed</span>
+            <span class="pp-card-badge-right">5 Acres &bull; 496 Flats</span>
           </div>
           <div class="pp-card-body">
-            <div class="pp-card-loc">Neo Town, Electronic City</div>
+            <div class="pp-card-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg><span>Neo Town, Electronic City</span></div>
             <h3 class="pp-card-title"><a href="habulus-tranquil.html">Habulus Tranquil</a></h3>
             <p class="pp-card-desc">
               5-acre gated community featuring 496 Vastu-compliant 2 &amp; 3 BHK residences across 4 MIVAN towers &amp; a 25,000 sq.ft clubhouse.
@@ -363,8 +384,9 @@
         </article>
       </div>
 
-      <div style="text-align:center; margin-top:2.75rem;">
-        <a href="projects.html" class="btn-dark">Explore Full Projects Directory &amp; Upcoming Launches &rarr;</a>
+      <div class="pp-projects-cta-row">
+        <a href="projects.html" class="btn-dark">Explore Full Projects Directory &rarr;</a>
+        <button type="button" class="btn-outline" data-open-modal="visit">Book Free Site Visit</button>
       </div>
     </section>
 
@@ -373,32 +395,41 @@
       <div class="pp-section-head">
         <div>
           <span class="section-tag">Our Services</span>
-          <h2 class="section-title rv">
-            <span class="ln"><span>Building better,</span></span>
-            <span class="ln"><span>together.</span></span>
-          </h2>
+          <h2 class="section-title">Building better, together.</h2>
         </div>
         <a href="services.html" class="btn-outline">Explore All Services &rarr;</a>
       </div>
 
       <div class="pp-services-grid">
-        <div class="pp-service-card fadeup">
-          <span class="pp-service-num">01</span>
+        <div class="pp-service-card">
+          <div class="pp-service-icon-row">
+            <span class="pp-service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            <span class="pp-service-num">01</span>
+          </div>
           <h3>Real Estate &amp; Investment Advisory</h3>
           <p>Corridor clarity, Metro &amp; STRR growth analysis, and ROI feasibility for residential plot buyers and investors.</p>
         </div>
-        <div class="pp-service-card fadeup" style="transition-delay:0.06s;">
-          <span class="pp-service-num">02</span>
+        <div class="pp-service-card">
+          <div class="pp-service-icon-row">
+            <span class="pp-service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+            <span class="pp-service-num">02</span>
+          </div>
           <h3>Regulatory Liaison &amp; Approvals</h3>
           <p>End-to-end DC conversion, zoning clearances, RERA registration, and BMRDA, STRRPA, or BIAAPA layout sanctions.</p>
         </div>
-        <div class="pp-service-card fadeup" style="transition-delay:0.12s;">
-          <span class="pp-service-num">03</span>
+        <div class="pp-service-card">
+          <div class="pp-service-icon-row">
+            <span class="pp-service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg></span>
+            <span class="pp-service-num">03</span>
+          </div>
           <h3>Project Feasibility &amp; Infrastructure</h3>
           <p>Technical execution on ground—wide paved avenues, underground utilities, STP, and landscaped community parks.</p>
         </div>
-        <div class="pp-service-card fadeup" style="transition-delay:0.18s;">
-          <span class="pp-service-num">04</span>
+        <div class="pp-service-card">
+          <div class="pp-service-icon-row">
+            <span class="pp-service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+            <span class="pp-service-num">04</span>
+          </div>
           <h3>Legal Documentation &amp; Handover</h3>
           <p>30-year title scrutiny, Electronic A-Khata issuance, SBI/HDFC bank loan approvals, and Sub-Registrar execution.</p>
         </div>
@@ -410,16 +441,14 @@
       <div class="section-container">
         <div class="section-header">
           <span class="section-tag">Testimonials</span>
-          <h2 class="section-title rv">
-            <span class="ln"><span>Verified Experiences from</span></span>
-            <span class="ln"><span>Bengaluru Homeowners &amp; Investors.</span></span>
-          </h2>
+          <h2 class="section-title">Verified Experiences from Bengaluru Homeowners &amp; Investors.</h2>
         </div>
 
-        <div class="bento-grid">
+        <div class="bento-grid pp-testimonials-grid">
           <div class="col-4">
             <div class="testimonial-card" style="height:100%;">
               <div>
+                <div class="pp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                 <h3 style="font-size:1.15rem; font-weight:600; color:var(--ink);">Awesome Experience</h3>
                 <p class="testimonial-quote">&ldquo;The site purchase was smooth with assistance from Aspire Housing. The project was well explained and the rate was finalized cleanly at the site location.&rdquo;</p>
               </div>
@@ -432,6 +461,7 @@
           <div class="col-4">
             <div class="testimonial-card" style="height:100%;">
               <div>
+                <div class="pp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                 <h3 style="font-size:1.15rem; font-weight:600; color:var(--ink);">Extremely Happy</h3>
                 <p class="testimonial-quote">&ldquo;Delighted with the services of the staff. Very polite and professional in all interaction. The whole process of dealing, documentation and communication has been very disciplined and smooth.&rdquo;</p>
               </div>
@@ -444,6 +474,7 @@
           <div class="col-4">
             <div class="testimonial-card" style="height:100%;">
               <div>
+                <div class="pp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                 <h3 style="font-size:1.15rem; font-weight:600; color:var(--ink);">Transparent Documentation</h3>
                 <p class="testimonial-quote">&ldquo;Independent verification of STRRPA &amp; BMRDA papers before going to the Sub-Registrar office gave our family complete confidence with Electronic A-Khata in hand.&rdquo;</p>
               </div>
@@ -464,11 +495,11 @@
       <div class="img" aria-hidden="true"></div>
       <div class="shade" aria-hidden="true"></div>
       <div class="wash" aria-hidden="true"></div>
-      <h2 class="band-head rv">
+      <h2 class="band-head">
         <span class="ln"><span>Let&rsquo;s Build Together</span></span>
         <span class="ln"><span>Bengaluru Estates</span></span>
       </h2>
-      <div class="st fadeup">
+      <div class="st">
         <b>2,400+</b>
         <span>Acres Developed &amp; Curated</span>
         <button type="button" class="btn-dark" data-open-modal="visit" style="background:#FFFFFF; color:var(--ink); border-color:#FFFFFF;">Schedule Site Tour &rarr;</button>
@@ -546,7 +577,6 @@
       <div class="footer-bottom">
         <div>&copy; 2026 ASPIRE HOUSING. All Rights Reserved.</div>
         <div class="footer-util-row">
-          <button type="button" class="footer-motion-btn" id="motionToggleBtn" aria-pressed="true">Animations: On</button>
           <a href="contact.html" class="footer-link">RERA &amp; Sanctions</a>
           <a href="projects.html" class="footer-link">Site Map</a>
         </div>
@@ -576,13 +606,13 @@
       <div class="dialog-header">
         <span class="eyebrow">Direct Developer Access</span>
         <h3 id="visitModalTitle" class="dialog-title">Request a Quote &amp; Site Inspection</h3>
-        <p class="dialog-subtitle">Submit your preferences below—your inquiry is forwarded automatically to our senior advisor on WhatsApp (+91 99453 80337).</p>
+        <p class="dialog-subtitle">Submit your preferences below—your inquiry is sent directly to our senior advisor (vijay.ka11@gmail.com).</p>
       </div>
 
       <form id="modalVisitForm">
         <div class="form-input-group">
           <label class="form-label" for="modalProjectField">Select Project Category &amp; Estate</label>
-          <select id="modalProjectField" class="form-control">
+          <select id="modalProjectField" name="project" class="form-control">
             <optgroup label="Ongoing Projects">
               <option value="Amritha Varshini (Ongoing • 23-Acre BMRDA)">Amritha Varshini (Ongoing &bull; 23 Acres BMRDA &bull; Attibele)</option>
             </optgroup>
@@ -601,15 +631,15 @@
         <div class="form-row-2">
           <div class="form-input-group">
             <label class="form-label" for="visitNameInput">Full Name *</label>
-            <input id="visitNameInput" type="text" class="form-control" placeholder="e.g. Rajesh Kumar" required />
+            <input id="visitNameInput" name="name" type="text" class="form-control" placeholder="e.g. Rajesh Kumar" required />
           </div>
           <div class="form-input-group">
             <label class="form-label" for="visitPhoneInput">Mobile (WhatsApp) *</label>
-            <input id="visitPhoneInput" type="tel" class="form-control" placeholder="+91 98765 43210" required />
+            <input id="visitPhoneInput" name="phone" type="tel" class="form-control" placeholder="+91 98765 43210" required />
           </div>
         </div>
         <button type="submit" class="btn-dark" style="width:100%; justify-content:center; padding:14px;">
-          <span>Send Quote Request to WhatsApp (+91 99453 80337) &rarr;</span>
+          <span>Send Quote Request &rarr;</span>
         </button>
       </form>
     </div>

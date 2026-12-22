@@ -15,9 +15,8 @@
     if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
     (function () {
       try {
-        var saved = localStorage.getItem('aspire:motion');
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.documentElement.dataset.motion = saved ? saved : (reduced ? 'off' : 'on');
+        document.documentElement.dataset.motion = reduced ? 'off' : 'on';
       } catch (e) {
         document.documentElement.dataset.motion = 'on';
       }
@@ -174,38 +173,30 @@
   </div>
   
 
-  <main style="padding-top:96px;">
+  <main style="padding-top:82px;">
     <section class="section" style="border-bottom:1px solid var(--hairline);">
-      <div class="section-container">
-        <span class="section-tag">About Us</span>
-        <h1 class="rv" style="font-weight:400; font-size:clamp(2.2rem, 4.5vw, 3.8rem); line-height:1.05; letter-spacing:-0.03em; max-width:900px;">
-          <span class="ln"><span>Redefining Real Estate through</span></span>
-          <span class="ln"><span>Clarity, Ethics &amp; Order.</span></span>
-        </h1>
-        <p class="section-subtitle">
-          Aspire Housing started with extreme clarity of mind &mdash; to bring order to the fragmented and disorganized real estate sector through a structured, transparent, and customer-first approach.
-        </p>
-      </div>
-    </section>
-
-    <section class="section section--alt">
       <div class="section-container">
         <div class="bento-grid" style="align-items:center;">
           <div class="col-7">
-            <h2 style="font-size:2rem; font-weight:500; margin-bottom:1.25rem;">Our Journey &amp; Strategic Alliance</h2>
-            <p style="color:var(--ink-secondary); margin-bottom:1.1rem;">
-              The journey commenced with a focused mission to reimagine property acquisition in Bengaluru. At Aspire Housing, our core ethics shaped a culture prioritizing uncompromised title verification and regulatory compliance.
+            <span class="section-tag">About Us</span>
+            <h1 class="rv" style="font-weight:400; font-size:clamp(2.1rem, 4vw, 3.35rem); line-height:1.06; letter-spacing:-0.03em; margin-bottom:1rem;">
+              <span class="ln"><span>Redefining Real Estate through</span></span>
+              <span class="ln"><span>Clarity, Ethics &amp; Order.</span></span>
+            </h1>
+            <p class="section-subtitle" style="margin-top:0; margin-bottom:1.15rem;">
+              Aspire Housing started with extreme clarity of mind &mdash; to bring order to the fragmented and disorganized real estate sector through a structured, transparent, and customer-first approach.
             </p>
-            <p style="color:var(--ink-secondary); margin-bottom:1.1rem;">
-              The roadmap was clear: boost transparency and improve communication between landowners, investors, and homebuyers so every decision is completely informed before commitment.
+            <h2 style="font-size:1.35rem; font-weight:600; color:var(--ink); margin-bottom:0.65rem;">Our Journey &amp; Strategic Alliance</h2>
+            <p style="color:var(--ink-secondary); margin-bottom:0.85rem; font-size:0.96rem; line-height:1.65;">
+              The journey commenced with a focused mission to reimagine property acquisition in Bengaluru. At Aspire Housing, our core ethics shaped a culture prioritizing uncompromised title verification and regulatory compliance so every decision is completely informed before commitment.
             </p>
-            <p style="color:var(--ink-secondary);">
+            <p style="color:var(--ink-secondary); font-size:0.96rem; line-height:1.65;">
               From boutique BMRDA plotted layouts like <strong>Madhura Lotus</strong> to 2,400-acre townships like <strong>KHB Surya City Phase-4</strong> and our 23-acre flagship <strong>Amritha Varshini</strong>, we deliver plots backed by real physical infrastructure.
             </p>
           </div>
           <div class="col-5">
             <div class="glass-card" style="padding:0;">
-              <img src="assets/images/about-advisory.webp" alt="Aspire Housing Master Planning" style="width:100%; height:400px; object-fit:cover;"  loading="lazy" decoding="async"/>
+              <img src="assets/images/about-advisory.webp" alt="Aspire Housing Master Planning" style="width:100%; height:400px; object-fit:cover;" fetchpriority="high"/>
               <div style="padding:1.25rem; border-top:1px solid var(--hairline);">
                 <div style="font-weight:600; font-size:1.1rem;">Structured Real Estate Practice</div>
                 <div style="font-size:13px; color:var(--acc-deep); margin-top:4px;">Direct BMRDA &bull; STRRPA &bull; BIAAPA &bull; RERA Compliance</div>
@@ -216,7 +207,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--alt">
       <div class="section-container">
         <div class="bento-grid">
           <div class="col-6">
@@ -242,7 +233,7 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="values">
+    <section class="section" id="values">
       <div class="section-container">
         <div class="section-header">
           <span class="section-tag">Core Value Pillars</span>
@@ -346,7 +337,6 @@
       <div class="footer-bottom">
         <div>&copy; 2026 ASPIRE HOUSING. All Rights Reserved.</div>
         <div class="footer-util-row">
-          <button type="button" class="footer-motion-btn" id="motionToggleBtn" aria-pressed="true">Animations: On</button>
           <a href="contact.html" class="footer-link">RERA &amp; Sanctions</a>
           <a href="projects.html" class="footer-link">Site Map</a>
         </div>
@@ -376,13 +366,13 @@
       <div class="dialog-header">
         <span class="eyebrow">Direct Developer Access</span>
         <h3 id="visitModalTitle" class="dialog-title">Request a Quote &amp; Site Inspection</h3>
-        <p class="dialog-subtitle">Submit your preferences below—your inquiry is forwarded automatically to our senior advisor on WhatsApp (+91 99453 80337).</p>
+        <p class="dialog-subtitle">Submit your preferences below—your inquiry is sent directly to our senior advisor (vijay.ka11@gmail.com).</p>
       </div>
 
       <form id="modalVisitForm">
         <div class="form-input-group">
           <label class="form-label" for="modalProjectField">Select Project Category &amp; Estate</label>
-          <select id="modalProjectField" class="form-control">
+          <select id="modalProjectField" name="project" class="form-control">
             <optgroup label="Ongoing Projects">
               <option value="Amritha Varshini (Ongoing • 23-Acre BMRDA)">Amritha Varshini (Ongoing &bull; 23 Acres BMRDA &bull; Attibele)</option>
             </optgroup>
@@ -401,15 +391,15 @@
         <div class="form-row-2">
           <div class="form-input-group">
             <label class="form-label" for="visitNameInput">Full Name *</label>
-            <input id="visitNameInput" type="text" class="form-control" placeholder="e.g. Rajesh Kumar" required />
+            <input id="visitNameInput" name="name" type="text" class="form-control" placeholder="e.g. Rajesh Kumar" required />
           </div>
           <div class="form-input-group">
             <label class="form-label" for="visitPhoneInput">Mobile (WhatsApp) *</label>
-            <input id="visitPhoneInput" type="tel" class="form-control" placeholder="+91 98765 43210" required />
+            <input id="visitPhoneInput" name="phone" type="tel" class="form-control" placeholder="+91 98765 43210" required />
           </div>
         </div>
         <button type="submit" class="btn-dark" style="width:100%; justify-content:center; padding:14px;">
-          <span>Send Quote Request to WhatsApp (+91 99453 80337) &rarr;</span>
+          <span>Send Quote Request &rarr;</span>
         </button>
       </form>
     </div>
