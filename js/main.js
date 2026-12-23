@@ -966,7 +966,11 @@ function initPropertyFilter() {
   }
 
   function applyFilter(filterKey, animate = true) {
-    btns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-filter') === filterKey));
+    btns.forEach((b) => {
+      const isActive = b.getAttribute('data-filter') === filterKey;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
     const useFlip = animate && !isMotionOff() && typeof Flip !== 'undefined';
     const state = useFlip ? Flip.getState(cards) : null;
 
@@ -975,7 +979,10 @@ function initPropertyFilter() {
       const cat = c.getAttribute('data-category') || '';
       const show = filterKey === 'all' || cat.includes(filterKey);
       c.style.display = show ? '' : 'none';
-      if (show) visibleCount++;
+      if (show) {
+        visibleCount++;
+        c.classList.add('is-visible');
+      }
     });
 
     syncGridLayout(visibleCount, filterKey);
@@ -989,11 +996,14 @@ function initPropertyFilter() {
     btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter'), true));
   });
 
-  // Read URL query ?segment=completed|ongoing|upcoming cleanly
+  // Read URL query ?segment=completed|ongoing|upcoming cleanly, or apply active default tab
   const params = new URLSearchParams(window.location.search);
   const seg = params.get('segment');
   if (seg && ['completed', 'ongoing', 'upcoming'].includes(seg)) {
     applyFilter(seg, false);
+  } else {
+    const activeBtn = document.querySelector('.filter-tab-btn.active');
+    if (activeBtn) applyFilter(activeBtn.getAttribute('data-filter'), false);
   }
 }
 

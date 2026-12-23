@@ -66,7 +66,6 @@ html {
   font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
   width: 100%;
 }
 
@@ -2478,6 +2477,7 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   .pp-trust-bar,
   .pp-hero-media img,
   .pp-hero-ctas .btn-primary::after,
+  .pp-auth-track,
   .concierge-btn--wa {
     animation: none !important;
   }
@@ -2530,52 +2530,87 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
     linear-gradient(0deg, rgba(14, 10, 8, 0.88) 0%, rgba(14, 10, 8, 0.18) 48%, rgba(14, 10, 8, 0.42) 100%);
 }
 
-/* Slim Authorities Bar below Hero */
+/* Slim Authorities Marquee Bar below Hero */
 .pp-auth-bar {
   background: #FFFFFF;
   border-bottom: 1px solid var(--hairline);
-  padding: 0.85rem 6vw;
+  padding: 0.9rem 0;
+  overflow: hidden;
+  position: relative;
 }
 
-.pp-auth-inner {
-  max-width: 1240px;
-  margin: 0 auto;
+.pp-auth-bar::before,
+.pp-auth-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pp-auth-bar::before {
+  left: 0;
+  background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.pp-auth-bar::after {
+  right: 0;
+  background: linear-gradient(270deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.pp-auth-marquee {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+@keyframes ppAuthScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.pp-auth-track {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  flex-wrap: wrap;
+  gap: 0.9rem;
+  width: max-content;
+  animation: ppAuthScroll 26s linear infinite;
+  will-change: transform;
 }
 
-.pp-auth-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--grey);
-  white-space: nowrap;
-}
-
-.pp-auth-pills {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem 1.45rem;
-  flex-wrap: wrap;
+.pp-auth-bar:hover .pp-auth-track {
+  animation-play-state: paused;
 }
 
 .pp-auth-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-white);
+  border: 1px solid var(--hairline);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pp-auth-item svg {
   color: var(--acc);
   flex-shrink: 0;
+}
+
+.pp-swipe-hint {
+  display: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--acc-deep);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .pp-about-ctas {
@@ -2629,7 +2664,10 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
 }
 
 .pp-hero-title .acc {
-  color: #FF7847;
+  background: linear-gradient(95deg, #FF6B35 0%, #FFB085 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .pp-hero-sub {
@@ -2680,9 +2718,11 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   gap: 1rem;
   padding: 1.15rem 1.35rem;
   border-radius: 16px;
-  background: rgba(14, 10, 8, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(12px);
+  background: rgba(14, 10, 8, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 2px solid rgba(253, 68, 0, 0.72);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
 }
 
 .pp-trust-item b {
@@ -3072,10 +3112,21 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
 }
 
 @media (max-width: 680px) {
+  .pill-nav-wrap {
+    top: 10px;
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+  }
+  .pill-nav {
+    width: 100%;
+    justify-content: space-between;
+    padding: 5px 6px 5px 12px;
+  }
+
   /* Hero: compact laptop-mirrored composition above the fold */
   .pp-hero {
     min-height: 0;
-    padding: 88px 4.5vw 1.5rem;
+    padding: 82px 4.5vw 1.5rem;
     justify-content: flex-end;
   }
   .pp-hero-media img {
@@ -3125,25 +3176,25 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
     line-height: 1.3;
   }
 
-  /* Authorities Bar: crisp horizontal single-line swipe */
+  /* Authorities Marquee: zero clipping, continuous luxury glide */
   .pp-auth-bar {
-    padding: 0.7rem 4.5vw;
+    padding: 0.65rem 0;
   }
-  .pp-auth-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
+  .pp-auth-bar::before,
+  .pp-auth-bar::after {
+    width: 24px;
   }
-  .pp-auth-pills {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: 1rem;
-    padding-bottom: 2px;
+  .pp-auth-track {
+    gap: 0.6rem;
+    animation-duration: 20s;
   }
-  .pp-auth-pills::-webkit-scrollbar { display: none; }
-  .pp-auth-item { font-size: 11.5px; }
+  .pp-auth-item {
+    font-size: 11px;
+    padding: 6px 11px;
+  }
+  .pp-swipe-hint {
+    display: inline-block;
+  }
 
   /* Who We Are: compact laptop-mirrored flow */
   .pp-about { padding: 2rem 4.5vw; }
