@@ -2490,44 +2490,33 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
 
 .pp-hero {
   position: relative;
-  min-height: 78vh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 112px 6vw 3rem;
+  padding: 0;
   overflow: hidden;
-  background: #14100E;
-  color: #FFFFFF;
+  background: var(--bg-soft, #FFF4EE);
+  color: var(--ink, #0A0A0A);
 }
 
 .pp-hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-@keyframes ppHeroDrift {
-  0% { transform: scale(1.01) translate3d(0, 0, 0); }
-  50% { transform: scale(1.06) translate3d(-0.8%, -0.5%, 0); }
-  100% { transform: scale(1.01) translate3d(0, 0, 0); }
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  overflow: hidden;
+  background: #F4ECE6;
 }
 
 .pp-hero-media img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  object-position: center 55%;
-  animation: ppHeroDrift 18s ease-in-out infinite;
-  will-change: transform;
+  object-position: center 45%;
 }
 
 .pp-hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(90deg, rgba(14, 10, 8, 0.86) 0%, rgba(14, 10, 8, 0.56) 52%, rgba(14, 10, 8, 0.14) 100%),
-    linear-gradient(0deg, rgba(14, 10, 8, 0.88) 0%, rgba(14, 10, 8, 0.18) 48%, rgba(14, 10, 8, 0.42) 100%);
+  display: none;
 }
 
 /* Slim Authorities Marquee Bar below Hero */
@@ -2622,9 +2611,10 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
 .pp-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 1240px;
+  max-width: 1320px;
   width: 100%;
   margin: 0 auto;
+  padding: 2.5rem 5vw 2.75rem;
 }
 
 .pp-hero-eyebrow {
@@ -2633,14 +2623,13 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(10px);
+  background: rgba(253, 68, 0, 0.08);
+  border: 1px solid rgba(253, 68, 0, 0.22);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #FFE9DE;
+  color: #C83600;
   margin-bottom: 1rem;
 }
 
@@ -2649,40 +2638,40 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #FF6B35;
-  box-shadow: 0 0 10px rgba(253, 68, 0, 0.8);
+  background: #FD4400;
+  box-shadow: 0 0 8px rgba(253, 68, 0, 0.55);
 }
 
 .pp-hero-title {
-  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
-  font-weight: 500;
-  line-height: 1.04;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.06;
   letter-spacing: -0.03em;
-  max-width: 780px;
-  color: #FFFFFF;
-  margin-bottom: 1rem;
+  max-width: 820px;
+  color: #0A0A0A;
+  margin-bottom: 0.9rem;
 }
 
 .pp-hero-title .acc {
-  background: linear-gradient(95deg, #FF6B35 0%, #FFB085 100%);
+  background: linear-gradient(95deg, #FD4400 0%, #FF7847 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .pp-hero-sub {
-  font-size: clamp(1rem, 1.35vw, 1.12rem);
-  line-height: 1.62;
-  color: rgba(255, 244, 238, 0.88);
-  max-width: 600px;
-  margin-bottom: 1.75rem;
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
+  color: #4A4A4A;
+  max-width: 680px;
+  margin-bottom: 1.5rem;
 }
 
 .pp-hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
 .pp-hero-ctas .btn-primary {
@@ -2690,53 +2679,51 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   border-color: #FD4400;
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 12px 28px rgba(253, 68, 0, 0.38);
+  box-shadow: 0 10px 24px rgba(253, 68, 0, 0.28);
 }
 
 .pp-hero-ctas .btn-primary:hover {
   background: #E03C00;
   border-color: #E03C00;
-  box-shadow: 0 16px 34px rgba(253, 68, 0, 0.48);
+  box-shadow: 0 14px 28px rgba(253, 68, 0, 0.36);
 }
 
 .pp-hero-ctas .btn-outline {
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  color: #0A0A0A;
+  border-color: rgba(10, 10, 10, 0.24);
+  background: #FFFFFF;
 }
 
 .pp-hero-ctas .btn-outline:hover {
-  background: #FFFFFF;
-  color: var(--ink);
-  border-color: #FFFFFF;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  border-color: #0A0A0A;
 }
 
 .pp-trust-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
-  padding: 1.15rem 1.35rem;
+  padding: 1.15rem 1.4rem;
   border-radius: 16px;
-  background: rgba(14, 10, 8, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-top: 2px solid rgba(253, 68, 0, 0.72);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+  background: #FFFFFF;
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  border-top: 2px solid #FD4400;
+  box-shadow: 0 14px 34px rgba(10, 10, 10, 0.06);
 }
 
 .pp-trust-item b {
   display: block;
   font-size: clamp(1.15rem, 1.8vw, 1.48rem);
-  font-weight: 600;
-  color: #FFFFFF;
+  font-weight: 700;
+  color: #0A0A0A;
   letter-spacing: -0.02em;
 }
 
 .pp-trust-item span {
   display: block;
   font-size: 12.5px;
-  color: rgba(255, 244, 238, 0.78);
+  color: #5C5C5C;
   margin-top: 2px;
 }
 
@@ -3123,14 +3110,21 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
     padding: 5px 6px 5px 12px;
   }
 
-  /* Hero: compact laptop-mirrored composition above the fold */
+  /* Hero: clear full-width image on top, crisp content below */
   .pp-hero {
     min-height: 0;
-    padding: 82px 4.5vw 1.5rem;
-    justify-content: flex-end;
+    padding: 0;
+  }
+  .pp-hero-media {
+    margin-top: 66px;
+    aspect-ratio: 16 / 9;
+    max-height: none;
   }
   .pp-hero-media img {
-    object-position: 62% 52%;
+    object-position: center 45%;
+  }
+  .pp-hero-inner {
+    padding: 1.35rem 4.5vw 1.65rem;
   }
   .pp-hero-eyebrow {
     font-size: 10px;
