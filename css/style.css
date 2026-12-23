@@ -3369,8 +3369,19 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
   border-bottom: 1px solid rgba(10, 10, 10, 0.06);
 }
 .pp-projects-band .pp-projects {
-  max-width: 1320px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 3.25rem 4vw;
+  background: transparent;
+  border: none;
+}
+.pp-projects-band .pp-section-head,
+.pp-projects-band .pp-projects-grid,
+.pp-projects-band .pp-projects-cta-row {
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .pp-projects-band .pp-card {
   background: #FFFFFF;
