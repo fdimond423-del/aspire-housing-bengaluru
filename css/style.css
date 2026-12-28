@@ -2904,12 +2904,23 @@ dialog.studio-dialog--lightbox { max-width: min(1240px, 96vw); }
 .pp-projects-grid.is-single .pp-card {
   grid-column: span 1;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  width: 100%;
+  max-width: 100%;
 }
 
 .pp-projects-grid.is-single .pp-card-img {
-  aspect-ratio: auto;
-  min-height: 300px;
+  aspect-ratio: 16 / 10;
+  min-height: 320px;
+  max-height: 460px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pp-projects-grid.is-single .pp-card-body {
+  min-width: 0;
+  padding: 2rem 2.25rem;
+  justify-content: center;
 }
 
 .pp-card {
