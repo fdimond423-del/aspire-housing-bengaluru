@@ -218,18 +218,21 @@
               <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1.5rem;">
                 Please forward your resume along with a brief message explaining your reasons for wanting to join our team.
               </p>
-              <form id="careersApplicationForm">
+              <form id="careersApplicationForm" action="https://formsubmit.co/vijay.ka11@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New Career Application — Aspire Housing" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
                 <div class="form-input-group">
                   <label class="form-label">Full Name *</label>
-                  <input type="text" class="form-control" placeholder="Your name" required />
+                  <input type="text" name="name" class="form-control" placeholder="Your name" required />
                 </div>
                 <div class="form-input-group">
                   <label class="form-label">Email Address *</label>
-                  <input type="email" class="form-control" placeholder="your.email@example.com" required />
+                  <input type="email" name="email" class="form-control" placeholder="your.email@example.com" required />
                 </div>
                 <div class="form-input-group">
                   <label class="form-label">Target Role *</label>
-                  <select class="form-control" style="background:var(--bg-paper);">
+                  <select name="project" class="form-control" style="background:var(--bg-paper);">
                     <option>Senior Real Estate Investment Consultant</option>
                     <option>Regulatory Liaison Officer (BMRDA / RERA)</option>
                     <option>Digital Marketing & Campaign Specialist</option>
@@ -239,7 +242,7 @@
                 </div>
                 <div class="form-input-group">
                   <label class="form-label">Cover Note & LinkedIn / Portfolio URL</label>
-                  <textarea class="form-control" rows="3" placeholder="Briefly describe your experience and reasons for joining..."></textarea>
+                  <textarea name="message" class="form-control" rows="3" placeholder="Briefly describe your experience and reasons for joining..."></textarea>
                 </div>
                 <button type="submit" class="btn-primary mag-btn" style="width:100%; padding:14px; border-radius:12px;">Submit Application &rarr;</button>
               </form>
@@ -370,7 +373,10 @@
         <p class="dialog-subtitle">Submit your preferences below—your inquiry is sent directly to our senior advisor (vijay.ka11@gmail.com).</p>
       </div>
 
-      <form id="modalVisitForm">
+      <form id="modalVisitForm" action="https://formsubmit.co/vijay.ka11@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Quote / Site Visit Request — Aspire Housing" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
         <div class="form-input-group">
           <label class="form-label" for="modalProjectField">Select Project Category &amp; Estate</label>
           <select id="modalProjectField" name="project" class="form-control">

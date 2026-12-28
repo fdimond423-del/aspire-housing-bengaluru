@@ -1253,7 +1253,8 @@ async function submitLeadToEmail(formEl, data, onSuccess) {
     'Project / Role': data.project || 'Bengaluru Plotted Developments',
     'Source Page': pageName,
     _subject: subject,
-    _template: 'table'
+    _template: 'table',
+    _captcha: 'false'
   };
   if (data.phone) payload['Phone / WhatsApp'] = data.phone;
   if (data.email) {
@@ -1261,6 +1262,13 @@ async function submitLeadToEmail(formEl, data, onSuccess) {
     payload['Client Email'] = data.email;
   }
   if (data.message) payload['Message / Note'] = data.message;
+  if (data.extra && typeof data.extra === 'object') {
+    Object.entries(data.extra).forEach(([k, v]) => {
+      if (v && !k.startsWith('_') && !['name', 'phone', 'email', 'project', 'message'].includes(k)) {
+        payload[k] = v;
+      }
+    });
+  }
 
   try {
     const res = await fetch(FORMSUBMIT_ENDPOINT, {
@@ -1372,12 +1380,16 @@ function initModalScheduler() {
     f.removeAttribute('onsubmit');
     f.addEventListener('submit', (e) => {
       e.preventDefault();
+      const fd = new FormData(f);
+      const extra = {};
+      fd.forEach((v, k) => { if (typeof v === 'string' && v.trim()) extra[k] = v.trim(); });
       submitLeadToEmail(f, {
-        name: f.querySelector('input[type="text"]')?.value || 'Interested Buyer',
-        phone: f.querySelector('input[type="tel"]')?.value || '',
-        email: f.querySelector('input[type="email"]')?.value || '',
-        project: f.querySelector('select')?.value || document.title.split('|')[0].trim(),
-        message: f.querySelector('textarea')?.value || ''
+        name: fd.get('name') || f.querySelector('input[type="text"]')?.value || 'Interested Buyer',
+        phone: fd.get('phone') || f.querySelector('input[type="tel"]')?.value || '',
+        email: fd.get('email') || f.querySelector('input[type="email"]')?.value || '',
+        project: fd.get('project') || f.querySelector('select')?.value || document.title.split('|')[0].trim(),
+        message: fd.get('message') || f.querySelector('textarea')?.value || '',
+        extra
       }, () => {
         setTimeout(() => f.reset(), 400);
       });
