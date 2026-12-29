@@ -1217,7 +1217,7 @@ function initEmiCalculator() {
   calc();
 }
 
-const LEAD_TARGET_EMAIL = 'vijay.ka11@gmail.com';
+const LEAD_TARGET_EMAIL = 'info@aspire.in';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${LEAD_TARGET_EMAIL}`;
 
 function showToastNotification(msg, duration = 4500) {

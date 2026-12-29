@@ -134,9 +134,9 @@ function getHeader(activePage = 'home') {
       </div>
 
       <div class="pill-actions">
-        <a href="tel:+919945380337" class="pill-phone-chip" title="Call +91 99453 80337">
+        <a href="tel:+919035399997" class="pill-phone-chip" title="Call +91 90353 99997">
           ${icons.phone}
-          <span>99453 80337</span>
+          <span>90353 99997</span>
         </a>
         <button type="button" class="pill-cta" data-open-modal="visit">Get a quote</button>
         <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
@@ -184,7 +184,7 @@ function getHeader(activePage = 'home') {
     </div>
 
     <div class="mobile-drawer-foot">
-      <a href="tel:+919945380337" class="btn-dark" style="width:100%; justify-content:center;">Call +91 99453 80337</a>
+      <a href="tel:+919035399997" class="btn-dark" style="width:100%; justify-content:center;">Call +91 90353 99997</a>
       <button type="button" class="btn-outline" data-open-modal="visit" style="width:100%; justify-content:center; margin-top:0.6rem;">Request a Quote / Site Visit</button>
     </div>
   </div>
@@ -225,11 +225,11 @@ function getFooter(pageType = 'inner') {
             Built on Trust. Backed by Transparency. Delivering clear-title plotted communities, statutory approvals, and disciplined land stewardship across Bengaluru&rsquo;s fastest-growing corridors.
           </p>
           <div class="footer-cta-strip">
-            <a href="tel:+919945380337" class="btn-dark" style="padding:10px 18px; font-size:0.84rem;">
+            <a href="tel:+919035399997" class="btn-dark" style="padding:10px 18px; font-size:0.84rem;">
               ${icons.phone}
-              <span>+91 99453 80337</span>
+              <span>+91 90353 99997</span>
             </a>
-            <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20please%20share%20details%20for%20your%20Bengaluru%20projects." target="_blank" rel="noopener" class="btn-outline" style="padding:10px 18px; font-size:0.84rem; border-color:#1D7A4C; color:#145836;">
+            <a href="https://wa.me/919035399997?text=Hi%20Aspire%20Housing,%20please%20share%20details%20for%20your%20Bengaluru%20projects." target="_blank" rel="noopener" class="btn-outline" style="padding:10px 18px; font-size:0.84rem; border-color:#1D7A4C; color:#145836;">
               ${icons.whatsapp}
               <span>WhatsApp Desk</span>
             </a>
@@ -271,9 +271,9 @@ function getFooter(pageType = 'inner') {
             Bengaluru-560069
           </address>
           <div class="footer-direct-meta">
-            <div><span>WhatsApp:</span> <a href="https://wa.me/919945380337" target="_blank" rel="noopener">+91 99453 80337</a></div>
-            <div><span>Call:</span> <a href="tel:+919945380337">+91 99453 80337</a></div>
-            <div><span>Email:</span> <a href="mailto:vijay.ka11@gmail.com">vijay.ka11@gmail.com</a></div>
+            <div><span>WhatsApp:</span> <a href="https://wa.me/919035399997" target="_blank" rel="noopener">+91 90353 99997</a></div>
+            <div><span>Call:</span> <a href="tel:+919035399997">+91 90353 99997</a></div>
+            <div><span>Email:</span> <a href="mailto:info@aspire.in">info@aspire.in</a></div>
             <div><span>Map:</span> <a href="https://maps.app.goo.gl/5tAsLD6fojQwQHV88" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></div>
           </div>
         </div>
@@ -288,18 +288,18 @@ function getFooter(pageType = 'inner') {
       </div>
 
       <div class="footer-legal-note">
-        <strong>Disclaimer:</strong> Information on this platform is indicative and subject to statutory updates. Submitting details authorizes communication via Call, SMS, Email, or WhatsApp (+91 99453 80337). Sanction records include BMRDA APA/LAO No. 142/2012-13 (Amritha Varshini), BMRDA Kaggalipura (Madhura Lotus), KHB &amp; STRRPA (Surya City Phase-4), and BIAAPA (Nandi Urban City).
+        <strong>Disclaimer:</strong> Information on this platform is indicative and subject to statutory updates. Submitting details authorizes communication via Call, SMS, Email, or WhatsApp (+91 90353 99997). Sanction records include BMRDA APA/LAO No. 142/2012-13 (Amritha Varshini), BMRDA Kaggalipura (Madhura Lotus), KHB &amp; STRRPA (Surya City Phase-4), and BIAAPA (Nandi Urban City).
       </div>
     </div>
   </footer>
 
   <!-- Floating Quick Concierge Dock -->
   <div class="concierge-dock" aria-label="Direct Contact">
-    <a href="https://wa.me/919945380337?text=Hi%20Aspire%20Housing,%20I%20would%20like%20project%20details%20and%20rate%20sheets." target="_blank" rel="noopener" class="concierge-btn concierge-btn--wa" title="WhatsApp +91 99453 80337">
+    <a href="https://wa.me/919035399997?text=Hi%20Aspire%20Housing,%20I%20would%20like%20project%20details%20and%20rate%20sheets." target="_blank" rel="noopener" class="concierge-btn concierge-btn--wa" title="WhatsApp +91 90353 99997">
       ${icons.whatsapp}
       <span class="concierge-label">WhatsApp</span>
     </a>
-    <a href="tel:+919945380337" class="concierge-btn concierge-btn--call" title="Call +91 99453 80337">
+    <a href="tel:+919035399997" class="concierge-btn concierge-btn--call" title="Call +91 90353 99997">
       ${icons.phone}
     </a>
   </div>
@@ -311,10 +311,10 @@ function getFooter(pageType = 'inner') {
       <div class="dialog-header">
         <span class="eyebrow">Direct Developer Access</span>
         <h3 id="visitModalTitle" class="dialog-title">Request a Quote &amp; Site Inspection</h3>
-        <p class="dialog-subtitle">Submit your preferences below—your inquiry is sent directly to our senior advisor (vijay.ka11@gmail.com).</p>
+        <p class="dialog-subtitle">Submit your preferences below—your inquiry is sent directly to our senior advisor (info@aspire.in).</p>
       </div>
 
-      <form id="modalVisitForm" action="https://formsubmit.co/vijay.ka11@gmail.com" method="POST">
+      <form id="modalVisitForm" action="https://formsubmit.co/info@aspire.in" method="POST">
         <input type="hidden" name="_subject" value="New Quote / Site Visit Request — Aspire Housing" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
