@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aspire.in/sitemap.xml
+Sitemap: https://aspirehousing.in/sitemap.xml
